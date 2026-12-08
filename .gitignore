@@ -4,3 +4,9 @@ DEPRECATED_*
 
 my_storage
 storage_log.txt
+# Wheels of the memoization tool built locally to validate a release candidate
+docker/dist/
+
+# The harness: the address of its e-mail reports, and the working copies of the runs
+harness/notify.local
+work/

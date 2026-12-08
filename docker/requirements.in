@@ -1,0 +1,70 @@
+# Top-level dependencies of the experiments image (Python 3.13).
+# The lock, requirements.txt, is generated from this file by docker/lock.sh:
+# edit this file, never the lock.
+#
+# Python 3.13 is the newest that runs the nine experiments without changing
+# their code: exp3 imports scipy.integrate.cumtrapz (removed in SciPy 1.14) and
+# exp6 assigns a one-element array to an array element (an error from NumPy
+# 2.4); NumPy <= 2.3 and SciPy 1.13 have no wheels for Python 3.14 or later.
+
+# The memoization tool itself is in requirements-speedupy.txt, installed with
+# --no-deps after this lock; these are its requirements (pyproject.toml of the
+# tool: numpy as a range, the pins of xxhash and cloudpickle, the drivers of
+# the extra `all`). pip check verifies them after the install.
+xxhash==4.1.0
+cloudpickle==3.1.3
+mysql-connector-python==26.10.0
+pymongo==4.19.0
+redis==8.1.0
+pymemcache==4.0.0
+
+# Shared by several experiments
+numpy==2.2.6
+scipy==1.13.1
+matplotlib
+seaborn
+tqdm
+cython
+setuptools
+
+# exp1 to exp6: numpy, scipy and matplotlib only (above); exp3 builds its
+# Cython extension (dnacc/generic.pyx) at setup, as its README says.
+
+# exp7 (squirrel): installed from experiments/07_squirrel with --no-deps;
+# these are its requirements.txt and what its pipeline imports
+imageio
+lenstronomy==1.13.5
+astropy
+ppxf
+vorbin
+powerbin
+
+# exp8 (detecting paleoclimate transitions): pyleoclim is installed from
+# experiments/08_detecting_paleoclimate_transitions/pyleoclim_util with
+# --no-deps, because its setup.py pins pandas==2.1.4 and seaborn==0.12.2, which
+# do not install on Python 3.13. These are its other requirements, unpinned.
+# ammonyte requires pyleoclim>=0.7.0, which would bring pyleoclim from PyPI over
+# the experiment's own copy: it is in requirements-nodeps.txt, installed with
+# --no-deps; PyRQA is its other requirement.
+PyRQA
+LiPD
+# LiPD imports cgi, removed from the standard library in Python 3.13.
+legacy-cgi
+pandas
+kneed
+statsmodels
+scikit-learn
+pathos
+tftb
+wget
+numba
+nitime
+tabulate
+Unidecode
+cartopy
+pyyaml
+beautifulsoup4
+
+# exp9 (MDAnalysis user guide)
+MDAnalysis
+MDAnalysisTests

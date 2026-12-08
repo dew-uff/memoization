@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "image": "memoization-experiments:py3.13",
+  "image_id": "sha256:2d61281ea4a2e32a479afc2a582ed38bead402a9626b44ab47c7a7b8823b4723",
+  "tool": "speedupy 2.0.0rc2",
+  "commit": "aea64a61a80be627bbb3671fc0bd077f601d6595",
+  "dirty": true,
+  "started": "2026-12-08T02:37:17+00:00",
+  "finished": "2026-12-08T02:51:24+00:00"
+ },
+ "reference": [
+  "-H",
+  "museair",
+  "-mt",
+  "0.01",
+  "-s",
+  "file",
+  "--mem-arch",
+  "2-dict-fast",
+  "--retrieval-strategy",
+  "lazy",
+  "--retrieval-exec-mode",
+  "sequential"
+ ],
+ "records": [
+  {
+   "experiment": "exp1",
+   "input": 1,
+   "args": [
+    "105",
+    "0.006"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 0.6,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 23.6,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 25.4,
+     "cache_files": 1077,
+     "profile": {
+      "calls": 1078,
+      "hits": 0,
+      "too_fast": 1
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 0.7,
+     "cache_files": 1077,
+     "profile": {
+      "calls": 2,
+      "hits": 2,
+      "too_fast": 0
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": true
+  },
+  {
+   "experiment": "exp2",
+   "input": 1,
+   "args": [
+    "input11.txt"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 0.8,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 25.4,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 27.7,
+     "cache_files": 2,
+     "profile": {
+      "calls": 3,
+      "hits": 0,
+      "too_fast": 1
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 4.5,
+     "cache_files": 2,
+     "profile": {
+      "calls": 2,
+      "hits": 2,
+      "too_fast": 0
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": true
+  },
+  {
+   "experiment": "exp3",
+   "input": 1,
+   "args": [
+    "0.08"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 8.7,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 32.8,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 33.3,
+     "cache_files": 0,
+     "profile": {
+      "calls": 1,
+      "hits": 0,
+      "too_fast": 1
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 32.6,
+     "cache_files": 0,
+     "profile": {
+      "calls": 1,
+      "hits": 0,
+      "too_fast": 1
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": false
+  },
+  {
+   "experiment": "exp4",
+   "input": 1,
+   "args": [
+    "6000000"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 0.4,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 29.9,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 28.9,
+     "cache_files": 0,
+     "profile": {
+      "calls": 1,
+      "hits": 0,
+      "too_fast": 1
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 29.9,
+     "cache_files": 0,
+     "profile": {
+      "calls": 1,
+      "hits": 0,
+      "too_fast": 1
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": false
+  },
+  {
+   "experiment": "exp5",
+   "input": 1,
+   "args": [
+    "2400"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 0.7,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 29.5,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 31.0,
+     "cache_files": 0,
+     "profile": {
+      "calls": 4,
+      "hits": 0,
+      "too_fast": 4
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 30.1,
+     "cache_files": 0,
+     "profile": {
+      "calls": 4,
+      "hits": 0,
+      "too_fast": 4
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": false
+  },
+  {
+   "experiment": "exp6",
+   "input": 1,
+   "args": [
+    "600",
+    "499976"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 0.6,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 25.6,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 25.3,
+     "cache_files": 1,
+     "profile": {
+      "calls": 2,
+      "hits": 0,
+      "too_fast": 1
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 0.9,
+     "cache_files": 1,
+     "profile": {
+      "calls": 1,
+      "hits": 1,
+      "too_fast": 0
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": true
+  },
+  {
+   "experiment": "exp7",
+   "input": 1,
+   "args": [
+    "1"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 100.7,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 40.3,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 41.6,
+     "cache_files": 2,
+     "profile": {
+      "calls": 2,
+      "hits": 0,
+      "too_fast": 0
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 8.2,
+     "cache_files": 2,
+     "profile": {
+      "calls": 2,
+      "hits": 2,
+      "too_fast": 0
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": true
+  },
+  {
+   "experiment": "exp8",
+   "input": 1,
+   "args": [
+    "1"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 0.6,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 27.6,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 26.7,
+     "cache_files": 1,
+     "profile": {
+      "calls": 1,
+      "hits": 0,
+      "too_fast": 0
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 4.0,
+     "cache_files": 1,
+     "profile": {
+      "calls": 1,
+      "hits": 1,
+      "too_fast": 0
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": true
+  },
+  {
+   "experiment": "exp9",
+   "input": 1,
+   "args": [
+    "backbone"
+   ],
+   "steps": {
+    "setup": {
+     "exit": 0,
+     "seconds": 0.7,
+     "cache_files": 0
+    },
+    "no-cache": {
+     "exit": 0,
+     "seconds": 67.2,
+     "cache_files": 0
+    },
+    "cold": {
+     "exit": 0,
+     "seconds": 68.9,
+     "cache_files": 1,
+     "profile": {
+      "calls": 1,
+      "hits": 0,
+      "too_fast": 0
+     }
+    },
+    "re-exec": {
+     "exit": 0,
+     "seconds": 3.9,
+     "cache_files": 1,
+     "profile": {
+      "calls": 1,
+      "hits": 1,
+      "too_fast": 0
+     }
+    }
+   },
+   "problems": [],
+   "warnings": [],
+   "memoized": true
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 This repository contains all the resources needed to reproduce the experimental analyses performed in the article.
 
+> **The evaluation with the memoization tool 2.0** (release 2.0.0rc3, Python 3.13, every experiment in one Docker image) is reproduced as [`REPRODUCING.md`](REPRODUCING.md) describes. The rest of this README describes the evaluation of November 2026 (SpeeduPy 1.7.0), kept as the tag [`evaluation-2026-11`](https://github.com/dew-uff/memoization/tree/evaluation-2026-11).
+
 ## External Repositories
 
 The cache memoization tool used in the experimental analysis is available at [SpeeduPy](https://github.com/dew-uff/speedupy). The release used for the article is SpeeduPy's version [1.7.0](https://github.com/dew-uff/speedupy/releases/tag/v1.7.0).

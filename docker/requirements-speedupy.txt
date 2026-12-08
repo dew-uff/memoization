@@ -1,0 +1,9 @@
+# The memoization tool, installed with --no-deps after requirements.txt, which
+# holds its requirements (see requirements.in).
+#
+# Release 2.0.0rc3 (tag 2.0.0rc3 of github.com/dew-uff/speedupy, commit
+# 52247bfa4d45b50fc6df78a4fd821fcad20d770b), its Linux x86_64 wheel as published
+# on TestPyPI by the tool's release workflow. The release candidates are not on
+# PyPI; the hash pins the file.
+https://test-files.pythonhosted.org/packages/48/42/1cc31648ce2c33b792761366455fbeb95b2e54e31e5a14cb94e42fea6695/speedupy-2.0.0rc3-py3-none-manylinux_2_28_x86_64.whl \
+    --hash=sha256:164d30ca3bfa37fcd1c3a07e799f688ef35ef34fee6daf801f19892413391f42

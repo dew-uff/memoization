@@ -1,0 +1,17 @@
+# Build context of docker/Dockerfile (BuildKit reads this file for that
+# Dockerfile only; the older Dockerfiles at the root are not affected).
+# Only what the image copies is sent: the lock files and the two packages that
+# the experiments ship with their sources.
+*
+!docker/requirements.txt
+!docker/requirements-nodeps.txt
+!docker/requirements-speedupy.txt
+!docker/dist
+!experiments/07_squirrel
+!experiments/08_detecting_paleoclimate_transitions/pyleoclim_util
+
+# Left behind by earlier runs and installs, not part of the packages
+experiments/07_squirrel/notebooks
+**/*.egg-info
+**/build
+**/__pycache__
