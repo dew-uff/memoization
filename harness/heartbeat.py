@@ -6,7 +6,8 @@ usage (harness/campaign.sh starts it; the run.py arguments follow --):
   python3 harness/heartbeat.py --pid PID --log LOG [--every 10800] -- memarch [--repetitions 1]
   python3 harness/heartbeat.py --after-reboot      # from the crontab, at boot
 
-Each message has the report of harness/report.py, the state of the machine
+Each message has the report of harness/report.py, the statistical analysis of
+analysis/analyze.py (provisional while the phase runs), the state of the machine
 (uptime, `lock status`, `lock tune status`), the end of the campaign log, and
 attached: the per-experiment CSV and a .tar.gz of every record so far
 (results/runs, results/phases, results/expected, results/reports, the campaign
@@ -89,10 +90,22 @@ def send(subject, argv, log, intro):
     message = (f"{intro}\n\nHost {socket.gethostname()}, {now()}; uptime: {sh('uptime')}\n\n"
                f"lock status:\n{sh('lock', 'status')}\n\nlock tune status:\n{sh('lock', 'tune', 'status')}\n\n"
                f"Last lines of the campaign log ({log}):\n{tail}\n")  # fmt: skip
-    try:
-        attachments = [bundle(log)]
+    attachments = []
+    analysis = RESULTS / "reports" / f"analysis-{a.phase}.txt"
+    cmd = [sys.executable, str(common.REPO / "analysis" / "analyze.py"), a.phase, "--out", str(analysis)]
+    cmd += [x for k, v in (("--mem-arch", a.mem_arch), ("--storage", a.storage)) if v for x in (k, v)]
+    try:  # the statistical analysis of what is recorded so far (provisional until the phase ends)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        if proc.returncode == 0 and analysis.exists():
+            attachments.append(analysis)
+        else:
+            message += f"\n(the statistical analysis failed: {proc.stderr[-1500:]})\n"
     except Exception as exc:  # noqa: BLE001
-        attachments, message = [], message + f"\n(the results bundle failed: {exc!r})\n"
+        message += f"\n(the statistical analysis failed: {exc!r})\n"
+    try:
+        attachments.insert(0, bundle(log))
+    except Exception as exc:  # noqa: BLE001
+        message += f"\n(the results bundle failed: {exc!r})\n"
     notify.send_report(RESULTS, a.phase, cids, a.repetitions, subject, message, attachments)
 
 

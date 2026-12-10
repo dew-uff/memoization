@@ -25,6 +25,7 @@ pristine copy of its folder: the sources of the experiments are never changed.
 | `harness/notify.py` | E-mails the report after each repetition and at a failure (address in the git-ignored `harness/notify.local`) |
 | `harness/campaign.sh` | Runs a phase unattended (validation first, optionally), with the e-mails of `heartbeat.py` |
 | `harness/heartbeat.py` | E-mails the report and every record so far every 3 h, at the end, and after a reboot |
+| `analysis/analyze.py` | The statistical analysis of a phase, as the article does it, and the choice it suggests |
 | `harness/reservation.py` | Keeps the machine's reservation (`lock`) ahead of a running campaign |
 | `validation/<UTC time>/` | The records of each validation: logs, `summary.md`, `summary.json`, `pip-freeze.txt` |
 | `results/` | The timing records: `runs/`, `phases/`, `expected/` (reference outputs), `reports/` |
@@ -214,6 +215,29 @@ repetitions; the time of an RQ3 order is the sum of the medians of its inputs.
 ```bash
 python3 harness/report.py memarch      # the processed results so far
 ```
+
+## Step 4: the statistical analysis
+
+```bash
+python3 analysis/analyze.py memarch                                   # phase 1
+python3 analysis/analyze.py storage --mem-arch <phase 1 choice>       # phase 2
+python3 analysis/analyze.py retrieval --mem-arch <choice> --storage <phase 2 choice>
+```
+
+It runs in a container of the experiments image (NumPy, SciPy, statsmodels),
+so the host needs only Docker, and reproduces the article's analysis with the
+functions of the notebook of the first evaluation: for each RQ, the 45 paired
+values per approach (the median of the repetitions of each input; for RQ3, the
+sum of the medians of an order's inputs), Shapiro-Wilk on the pairwise
+differences, Friedman with Kendall's W, Wilcoxon signed-rank with Holm's
+correction over all pairs, rank-biserial effect sizes (as the article's
+tables: positive when the row approach was faster in most executions), the
+average rank (ties ranked min) and the descriptive statistics against
+no-cache, with their LaTeX rows. Last, the approach the agreed hierarchy
+suggests (significant differences, then effect size, then average rank, then
+the median time; RQ3 decides, RQ1 and RQ2 break ties), with its reasoning.
+The report goes to `results/reports/analysis-<phase>.txt`; while a campaign
+runs, every e-mail carries it, provisional until the phase ends.
 
 ## Why the environment is as it is
 
