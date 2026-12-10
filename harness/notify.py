@@ -33,7 +33,7 @@ def recipients():
     return out
 
 
-def send_report(results, phase, cids, repetitions, subject, message=""):
+def send_report(results, phase, cids, repetitions, subject, message="", attachments=()):
     to = recipients()
     try:
         text, csv_path = report.build(Path(results), phase, cids, repetitions)
@@ -48,6 +48,11 @@ def send_report(results, phase, cids, repetitions, subject, message=""):
     msg.set_content((message + "\n\n" if message else "") + text)
     if csv_path and Path(csv_path).exists():
         msg.add_attachment(Path(csv_path).read_bytes(), maintype="text", subtype="csv", filename=Path(csv_path).name)
+    for path in attachments:
+        path = Path(path)
+        if path.exists():
+            kind = ("application", "gzip") if path.suffix == ".gz" else ("text", "plain")
+            msg.add_attachment(path.read_bytes(), maintype=kind[0], subtype=kind[1], filename=path.name)
     try:
         subprocess.run(["/usr/sbin/sendmail", "-t", "-oi"], input=msg.as_bytes(), check=True, timeout=60)
         print(f"notify: sent to {len(to)} recipient(s): {subject}", flush=True)

@@ -13,13 +13,64 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 IMAGE = "memoization-experiments:py3.13"
 
-# The CPUs of the i7-8700K of the evaluation (core N holds CPUs N and N+6):
-# the runs on CPU 5, whose sibling 11 gets nothing of ours, the harness on CPU
-# 4 and the database servers on CPU 3. Rootless Docker has no cpuset
-# controller, so each run pins itself with taskset inside its container.
-RUN_CPU = 5
-HARNESS_CPU = 4
-SERVER_CPU = 3
+# The CPUs, from the machine's reservation tool (`lock tune apply` sets one
+# physical core apart for the runs, its SMT sibling off, and confines the rest
+# of the system to the other CPUs): the runs on `lock tune cpus`, the harness,
+# the Docker daemon and the database servers on `lock tune cpus --rest`.
+# Rootless Docker has no cpuset controller, so each run pins itself with
+# taskset inside its container. Without the lock (--no-lock, to try the
+# harness), the CPUs of the i7-8700K of the evaluation: core N holds CPUs N and
+# N+6, runs on 5, the rest on 0-4.
+RUN_CPU = 5  # the first run CPU, whose counters the sampler reads
+RUN_CPUS = "5"  # the taskset list of the runs
+REST_CPUS = "0-4"  # the taskset list of the harness, Docker and the servers
+
+
+def cpu_list(text):
+    """The CPUs of a taskset list such as 0-4,6-10."""
+    out = set()
+    for part in text.split(","):
+        lo, _, hi = part.partition("-")
+        out.update(range(int(lo), int(hi or lo) + 1))
+    return out
+
+
+def lock_tune_status(quiet=False):
+    """`lock tune status` (exit status, text): 0 when the preparation is applied and unchanged."""
+    proc = subprocess.run(["lock", "tune", "status"] + (["-q"] if quiet else []), capture_output=True, text=True)
+    return proc.returncode, proc.stdout + proc.stderr
+
+
+def use_lock():
+    """Take the CPUs from `lock tune cpus`; stop if the machine is not prepared."""
+    global RUN_CPU, RUN_CPUS, REST_CPUS
+    code, text = lock_tune_status(quiet=True)
+    if code != 0:
+        raise SystemExit("the machine is not prepared (lock tune status): run `sudo lock start --until ...` "
+                         "and `sudo lock tune apply` first, or pass --no-lock to try the harness")  # fmt: skip
+    run = subprocess.run(["lock", "tune", "cpus"], capture_output=True, text=True, check=True).stdout.strip()
+    rest = subprocess.run(["lock", "tune", "cpus", "--rest"], capture_output=True, text=True, check=True).stdout.strip()
+    RUN_CPUS, REST_CPUS, RUN_CPU = run, rest, min(cpu_list(run))
+
+
+def pin_docker_daemon(cpus):
+    """Pin every thread of the user's rootless Docker service (dockerd,
+    containerd, the shims and network helpers) to cpus, so that it never runs on
+    the run CPU; the containers it starts inherit that, and each run then moves
+    itself to the run CPU with taskset."""
+    unit = subprocess.run(["systemctl", "--user", "show", "-p", "ControlGroup", "--value", "docker"],
+                          capture_output=True, text=True).stdout.strip()  # fmt: skip
+    procs = Path("/sys/fs/cgroup") / unit.lstrip("/") / "cgroup.procs"
+    pinned = 0
+    for path in [procs, *procs.parent.glob("*/cgroup.procs")] if unit else []:
+        try:
+            pids = path.read_text().split()
+        except OSError:
+            continue
+        for pid in pids:
+            if subprocess.run(["taskset", "-a", "-p", "-c", cpus, pid], capture_output=True).returncode == 0:
+                pinned += 1
+    return pinned
 
 # The environment of every run: the hash seed fixed (the order of sets of
 # strings), and one thread for the numerical libraries, since each run gets one
@@ -92,7 +143,7 @@ def docker_run(copy, workdir, command, pin=True, image=IMAGE):
     of others on that CPU."""
     inner = f"{command}; __status=$?; times >&2; exit $__status"
     if pin:
-        inner = f"exec taskset -c {RUN_CPU} bash -c {shlex.quote(inner)}"
+        inner = f"exec taskset -c {RUN_CPUS} bash -c {shlex.quote(inner)}"
     env = [x for k, v in ENV.items() for x in ("-e", f"{k}={v}")]
     started = time.monotonic()
     proc = subprocess.run(
@@ -128,6 +179,16 @@ def masked(stdout):
             continue
         keep.append(line.rstrip())
     return keep
+
+
+def write_expected(path, lines):
+    """The reference output: one line each, so an empty output is an empty file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(line + "\n" for line in lines))
+
+
+def read_expected(path):
+    return path.read_text().splitlines()
 
 
 def counters(stdout):

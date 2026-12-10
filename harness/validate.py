@@ -129,12 +129,11 @@ def validate(exp, i, cids, results, out_dir):
     reference = common.masked(stdout)
     expected = results / "expected" / exp.id / f"in{i + 1}.txt"
     if expected.exists():
-        if expected.read_text().splitlines() != reference:
+        if common.read_expected(expected) != reference:
             record["problems"].append(f"no-cache prints something other than {expected}")
             return record
     else:
-        expected.parent.mkdir(parents=True, exist_ok=True)
-        expected.write_text("\n".join(reference) + "\n")
+        common.write_expected(expected, reference)
     for cid in cids:
         if cid == configs.NO_CACHE:
             continue

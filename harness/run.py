@@ -5,7 +5,14 @@ usage:
   python3 harness/run.py storage --mem-arch 2-dict-fast            # phase 2
   python3 harness/run.py retrieval --mem-arch 2-dict-fast --storage file   # phase 3
 options: [--repetitions 10] [--rest 600] [--retries 2] [--only exp1,exp2]
-         [--results results] [--dry-run]
+         [--results results] [--dry-run] [--no-lock]
+
+The machine must be prepared first (sudo lock start, sudo lock tune apply):
+the runs go to the CPUs of `lock tune cpus`, the harness, the Docker daemon and
+the servers to those of `lock tune cpus --rest`. `lock tune status` is recorded
+at the start of each repetition and checked before and after every unit; if
+the preparation is lost (the reservation ended, a reboot), the unit is not
+recorded and the phase stops, so that the same command resumes it later.
 
 A phase runs its configurations (harness/configs.py) over the nine experiments
 (harness/experiments.py), in units, each from a pristine copy of the
@@ -45,6 +52,7 @@ import json
 import os
 import platform
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -220,7 +228,7 @@ def machine():
         "sibling_of_run_cpu": read(cpu / f"cpu{common.RUN_CPU}/topology/thread_siblings_list"),
         "mem_total_kb": next((int(l.split()[1]) for l in read("/proc/meminfo", "").splitlines()
                               if l.startswith("MemTotal")), None),
-        "cpus": {"run": common.RUN_CPU, "harness": common.HARNESS_CPU, "servers": common.SERVER_CPU},
+        "cpus": {"run": common.RUN_CPUS, "harness_docker_servers": common.REST_CPUS},
         "env": common.ENV,
     }  # fmt: skip
 
@@ -256,7 +264,7 @@ def expected_output(results, exp, i):
     if not path.exists():
         raise SystemExit(f"{path} is missing: run the validation of all inputs first "
                          f"(python3 harness/validate.py --input all --results {results})")
-    return path.read_text().splitlines()
+    return common.read_expected(path)
 
 
 def run_unit(cid, exp, unit, kind, inputs, work, results):
@@ -315,6 +323,7 @@ def main():
     ap.add_argument("--units", help="unit names, comma-separated, e.g. rq12-in1 (trying the harness)")
     ap.add_argument("--results", default=str(common.REPO / "results"))
     ap.add_argument("--dry-run", action="store_true", help="show what would run and stop")
+    ap.add_argument("--no-lock", action="store_true", help="no machine preparation: fixed CPUs (trying the harness)")
     a = ap.parse_args()
 
     global ONLY_UNITS
@@ -338,7 +347,11 @@ def main():
             log(f"  {cid}: {n} units left" + (" (measured by an earlier phase)" if n == 0 else ""))
         return
 
-    os.sched_setaffinity(0, {common.HARNESS_CPU})
+    if not a.no_lock:
+        common.use_lock()
+    os.sched_setaffinity(0, common.cpu_list(common.REST_CPUS))
+    log(f"runs on CPU {common.RUN_CPUS}; harness, Docker and servers on {common.REST_CPUS}; "
+        f"{common.pin_docker_daemon(common.REST_CPUS)} Docker processes pinned")  # fmt: skip
     image, freeze = common.image_record()
     commit, dirty = common.repo_commit()
     needed = sorted({s for cid in cids for s in configs.servers_of(cid)})
@@ -346,7 +359,7 @@ def main():
     work.mkdir(exist_ok=True)
     for s in needed:
         log(f"starting {s}")
-        servers.start(s, cpu=common.SERVER_CPU)
+        servers.start(s, cpu=common.REST_CPUS)
     stamp = utcnow().replace(":", "")
     write_json(results / "phases" / f"{a.phase}-{stamp}.json", {
         "phase": a.phase, "choices": {"mem_arch": a.mem_arch, "storage": a.storage}, "configs": cids,
@@ -356,6 +369,21 @@ def main():
         "machine": machine(), "started_at": utcnow(), "argv": sys.argv[1:],
     })  # fmt: skip
     (results / "phases" / f"{a.phase}-{stamp}.pip-freeze.txt").write_text(freeze)
+    tune_log = results / "phases" / f"{a.phase}-{stamp}.lock-tune-status.txt"
+
+    def prepared(when):
+        """Whether the machine is still prepared; if not, the phase stops."""
+        if a.no_lock:
+            return True
+        code, text = common.lock_tune_status()
+        if code == 0:
+            return True
+        msg = (f"Phase {a.phase} stopped: the machine is no longer prepared ({when}); "
+               f"`lock tune status` says:\n{text}\nRenew the reservation and the preparation "
+               f"(sudo lock start/extend, sudo lock tune apply), then run the same command again.")
+        log(msg)
+        notify.send_report(results, a.phase, cids, a.repetitions, f"FAILURE, phase {a.phase} stopped: machine not prepared", msg)
+        raise SystemExit(1)
 
     failures = 0
     expected_output(results, exps[0], 0)  # fail now, not hours later, if the validation did not run
@@ -367,6 +395,11 @@ def main():
             if a.rest:
                 log(f"repetition {rep}: {len(todo)} units left; resting {a.rest} s")
                 time.sleep(a.rest)
+            if not a.no_lock:
+                with tune_log.open("a") as f:
+                    f.write(f"# repetition {rep}, {utcnow()}, `lock status` and `lock tune status`\n")
+                    f.write(subprocess.run(["lock", "status"], capture_output=True, text=True).stdout)
+                    f.write(common.lock_tune_status()[1] + "\n")
             k = (rep - 1) % len(cids)
             for exp in exps:
                 for cid in cids[k:] + cids[:k]:
@@ -376,7 +409,10 @@ def main():
                             continue
                         attempts = []
                         for attempt in range(1 + a.retries):
+                            prepared(f"before {exp.id} {cid} {unit}, repetition {rep}")
+                            common.pin_docker_daemon(common.REST_CPUS)
                             rec = run_unit(cid, exp, unit, kind, inputs, work, results)
+                            prepared(f"after {exp.id} {cid} {unit}, repetition {rep}; that unit is not recorded")
                             attempts.append({k2: rec[k2] for k2 in ("started_at", "ok", "disturbed")})
                             if not rec["disturbed"] or not rec["ok"] or attempt == a.retries:
                                 break

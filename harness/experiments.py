@@ -1,7 +1,8 @@
 """The nine experiments of the evaluation and the five inputs of each.
 
-The inputs are those of the first run of the evaluation (run.sh), ordered by
-computing effort, from the lightest to the heaviest. Each experiment runs from
+The inputs are those of the first run of the evaluation (run.sh of the tag
+evaluation-2026-11), ordered by computing effort, from the lightest to the
+heaviest. Each experiment runs from
 a pristine copy of its folder (git archive of HEAD): the experiments write into
 their own folders, and their sources must never change.
 """
@@ -68,7 +69,7 @@ EXPERIMENTS = [
         "squirrel_example_param.py",
         [[x] for x in ("1", "17", "33", "50", "60")],
         workdir="notebooks",
-        # The mock data cube the example reads (run.sh did the same).
+        # The mock data cube the example reads (as the first run did).
         prepare=["python simulate_mock_datacube.py"],
     ),
     Experiment(

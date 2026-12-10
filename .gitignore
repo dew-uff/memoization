@@ -10,3 +10,8 @@ docker/dist/
 # The harness: the address of its e-mail reports, and the working copies of the runs
 harness/notify.local
 work/
+
+# Written by the harness and its e-mails: the campaign logs and result bundles,
+# and the reports, which harness/report.py regenerates from results/runs
+results/campaign/
+results/reports/

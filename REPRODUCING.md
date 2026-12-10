@@ -15,7 +15,7 @@ pristine copy of its folder: the sources of the experiments are never changed.
 | `docker/requirements-speedupy.txt` | The memoization tool: the wheel of the release, with its hash |
 | `docker/lock.sh` | Regenerates the lock inside the base image |
 | `docker/Dockerfile.dockerignore` | The build context: only what the image copies |
-| `harness/experiments.py` | The nine experiments, their scripts and their five inputs each (those of `run.sh`) |
+| `harness/experiments.py` | The nine experiments, their scripts and their five inputs each (those of the first run, `run.sh` of the tag `evaluation-2026-11`) |
 | `harness/configs.py` | The configurations of each phase, and the servers they need |
 | `harness/servers.py` | The database servers, in containers pinned by digest |
 | `harness/common.py` | What validation and timing share: pristine copies, containers, environment |
@@ -23,6 +23,8 @@ pristine copy of its folder: the sources of the experiments are never changed.
 | `harness/run.py` | The timing runs of one phase |
 | `harness/report.py` | The processed results of a phase, as far as it has run |
 | `harness/notify.py` | E-mails the report after each repetition and at a failure (address in the git-ignored `harness/notify.local`) |
+| `harness/campaign.sh` | Runs a phase unattended (validation first, optionally), with the e-mails of `heartbeat.py` |
+| `harness/heartbeat.py` | E-mails the report and every record so far every 3 h, at the end, and after a reboot |
 | `validation/<UTC time>/` | The records of each validation: logs, `summary.md`, `summary.json`, `pip-freeze.txt` |
 | `results/` | The timing records: `runs/`, `phases/`, `expected/` (reference outputs), `reports/` |
 
@@ -35,8 +37,16 @@ pristine copy of its folder: the sources of the experiments are never changed.
 - Docker, with BuildKit (the default since Docker 23). The evaluation ran with
   Docker 29.1.3, rootless; a rootful Docker works the same.
 - Python 3.10 or later on the host, standard library only, to run the harness.
-- Git: the harness copies each experiment from the commit checked out
-  (`git archive HEAD`).
+- Git and [Git LFS](https://git-lfs.com), installed before cloning: the five
+  inputs of exp2 (110 to 485 MB each, above GitHub's limit for a file) are in
+  LFS. The harness copies each experiment from the commit checked out
+  (`git archive HEAD`, which writes the LFS files themselves, not their
+  pointers).
+- For the timing runs, the laboratory's `lock` tool reserves and prepares the
+  machine (Step 3). Without it, pass `--no-lock` to `harness/run.py` (or to
+  `harness/campaign.sh`): the runs go to CPU 5 and the rest to CPUs 0-4, and
+  preparing the machine (turbo off, governor `performance`, nothing else
+  running) is up to you.
 - About 5 GB of disk for the image and 10 minutes to build it (SciPy 1.13.1 and
   lenstronomy compile from source), plus about 3 GB for the server images.
 - The ports of Redis (6379), MongoDB (27017), MySQL (3306) and Memcached (11211)
@@ -141,10 +151,18 @@ break ties.
   order rotated by one at every repetition, so that no configuration always
   runs first or last.
 - A rest of 600 s before each repetition, for the disk to settle.
-- Each run in a container of its own, pinned with `taskset` to CPU 5 (core 5,
-  whose sibling CPU 11 gets nothing of the harness); the harness runs on CPU 4
-  and the servers on CPU 3. Rootless Docker has no cpuset controller, hence
-  `taskset` inside the container.
+- The machine is reserved and prepared with the laboratory's `lock` tool
+  (`sudo lock start --until ...`, `sudo lock tune apply`): one physical core
+  set apart for the runs with its SMT sibling off, the rest of the system and
+  the other users confined to the other CPUs, turbo off, governor
+  `performance`, systemd timers and unattended upgrades stopped, no swap. Each
+  run is in a container of its own, pinned with `taskset` to the CPU of
+  `lock tune cpus` (CPU 5 of the i7-8700K; rootless Docker has no cpuset
+  controller, hence `taskset` inside the container); the harness, the Docker
+  daemon and the servers are pinned to `lock tune cpus --rest`. `lock tune
+  status` is recorded at each repetition (`results/phases/`) and checked before
+  and after every unit: if the preparation is lost, the unit is not recorded
+  and the phase stops, to be resumed by the same command.
 - `PYTHONHASHSEED=0` and one thread for the numerical libraries
   (`OMP_NUM_THREADS=1` and the like). No seed is injected into the scripts'
   own random numbers.
@@ -160,6 +178,26 @@ break ties.
   attempt is kept, and a unit still disturbed is kept and flagged.
 - After each repetition, and at a failure, `harness/notify.py` e-mails the
   report of `harness/report.py` to the address in `harness/notify.local`.
+
+**Running unattended.** `harness/campaign.sh` runs a phase (optionally after
+its validation) so that it survives the end of the SSH session, and
+`harness/heartbeat.py` e-mails the report and a `.tar.gz` of every record so
+far every 3 hours, at the end, and after a reboot that interrupted it (power
+cuts): a missing message means the machine stopped.
+
+```bash
+sudo lock start --until "2026-12-13 18:00"      # at most 14 days; sudo lock extend to go on
+sudo lock tune apply
+(crontab -l; echo "@reboot sleep 300 && cd $PWD && /usr/bin/python3 harness/heartbeat.py --after-reboot >> $PWD/results/campaign/after-reboot.log 2>&1") | crontab -
+taskset -c "$(lock tune cpus --rest)" tmux new -d -s campanha \
+  "VALIDATE='--only exp1,exp2' harness/campaign.sh memarch --repetitions 10"
+tmux attach -t campanha                          # to watch; Ctrl-b d leaves it running
+sudo lock stop                                   # at the end
+```
+
+The log is `results/campaign/<UTC time>.log`. A reboot ends the reservation
+and the preparation: prepare the machine again and start the same command;
+the units already recorded are not run again.
 
 **Results.** `results/runs/<configuration>/<experiment>/<unit>/repNN.json`, one
 per unit and repetition, with each run's printed time, wall time, CPU time,
