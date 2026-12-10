@@ -225,10 +225,10 @@ python3 analysis/analyze.py retrieval --mem-arch <choice> --storage <phase 2 cho
 ```
 
 It runs in a container of the experiments image (NumPy, SciPy, statsmodels),
-so the host needs only Docker, and reproduces the article's analysis with the
-functions of the notebook of the first evaluation: for each RQ, the 45 paired
-values per approach (the median of the repetitions of each input; for RQ3, the
-sum of the medians of an order's inputs), Shapiro-Wilk on the pairwise
+so the host needs only Docker, and is the statistical analysis of the article:
+for each RQ, the 45 paired values per approach (the median of the repetitions
+of each input; for RQ3, the sum of the medians of an order's inputs),
+Shapiro-Wilk on the pairwise
 differences, Friedman with Kendall's W, Wilcoxon signed-rank with Holm's
 correction over all pairs, rank-biserial effect sizes (as the article's
 tables: positive when the row approach was faster in most executions), the

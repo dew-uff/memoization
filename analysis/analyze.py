@@ -11,13 +11,12 @@ repetitions of each run (the time the script printed). RQ1 is the cold start
 of each experiment and input, RQ2 its re-execution, both against the no-cache
 run of that input; RQ3 is each order of the five inputs, its time the sum of
 the medians of its inputs. So each RQ has 45 paired values per configuration
-(nine experiments, five inputs or orders), in the order of the article's
-notebook (experiment by experiment, inputs or orders 1 to 5). A pair missing in
-any configuration (a phase still running) is left out of every configuration.
+(nine experiments, five inputs or orders), experiment by experiment, inputs or
+orders 1 to 5. A pair missing in any configuration (a phase still running) is
+left out of every configuration.
 
-Statistics. The functions of the notebook of the first evaluation
-(Analise_Estatistica_Oficial.ipynb), with the same libraries: Shapiro-Wilk on
-every pairwise difference; Friedman on the raw times, with Kendall's W =
+Statistics, as the article reports them: Shapiro-Wilk on every pairwise
+difference; Friedman on the raw times, with Kendall's W =
 chi2 / (n (k - 1)); Wilcoxon signed-rank on every pairwise difference, Holm's
 correction over all pairs (statsmodels' multipletests), alpha = 0.05;
 rank-biserial effect size, thresholds 0.1 / 0.3 / 0.5 (Cohen, 1988); average
@@ -118,11 +117,11 @@ def paired_data(results, cids):
     return raw, keys, reps
 
 
-# ------------------------------------------------------------------ the notebook's statistics
+# ------------------------------------------------------------------ the statistics
 
 
 def analyse(rq, tests, mode):
-    """The notebook's perform_statistical_test, without its plots, returning its numbers."""
+    """The statistics of one RQ: tests, effect sizes, average rank, descriptive statistics."""
     import numpy as np
     from scipy import stats
     from scipy.stats import rankdata, wilcoxon
@@ -162,7 +161,7 @@ def analyse(rq, tests, mode):
     ranks = np.apply_along_axis(lambda x: rankdata(x, method="min"), 1, data)
     out["avg_rank"] = dict(zip(names, ranks.mean(axis=0)))
 
-    # 6. Descriptive statistics against no-cache (the notebook's overhead_table)
+    # 6. Descriptive statistics against no-cache
     sign = 1 if mode == "overhead" else -1
     base = t[names[0]]
     desc = {}
