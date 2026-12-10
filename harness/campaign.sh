@@ -6,7 +6,10 @@
 #
 #   VALIDATE="--only exp1,exp2" harness/campaign.sh memarch --repetitions 1
 #
-# The arguments are those of harness/run.py. VALIDATE, if set, runs
+# The arguments are those of harness/run.py. STOP_LOCK_AT_END, if set, releases
+# the machine (sudo lock stop) when the campaign ends without a failure; after a
+# failure the reservation is kept, to resume (heartbeat.py keeps it 2 to 3 days
+# ahead while the campaign runs, then it ends by itself). VALIDATE, if set, runs
 # harness/validate.py <phase> --input all --jobs 4 $VALIDATE first, and the
 # campaign stops if any check fails. Start it after `sudo lock start` and
 # `sudo lock tune apply`, inside a tmux on the CPUs of the rest of the system,
@@ -41,4 +44,8 @@ if [ "$status" -eq 0 ]; then
 fi
 echo "$status" > results/campaign/exit
 rm -f results/campaign/running
+if [ "$status" -eq 0 ] && [ -n "${STOP_LOCK_AT_END-}" ]; then
+  echo "$(date -Is) releasing the machine: sudo lock stop"
+  sudo -n lock stop || echo "$(date -Is) sudo lock stop failed"
+fi
 wait

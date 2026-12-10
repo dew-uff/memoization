@@ -1,4 +1,5 @@
-"""E-mail everything recorded so far, at a fixed interval while a campaign runs,
+"""E-mail everything recorded so far, at a fixed interval while a campaign runs
+(keeping the machine's reservation ahead of it, harness/reservation.py),
 when it ends, and after a reboot that interrupted it.
 
 usage (harness/campaign.sh starts it; the run.py arguments follow --):
@@ -36,6 +37,7 @@ sys.path.insert(0, str(HERE))
 import common  # noqa: E402
 import configs  # noqa: E402
 import notify  # noqa: E402
+import reservation  # noqa: E402
 
 RESULTS = common.REPO / "results"
 STATE = RESULTS / "campaign" / "running"
@@ -124,8 +126,20 @@ def main():
         return
 
     argv = a.argv[1:] if a.argv[:1] == ["--"] else a.argv
-    started, sent = time.monotonic(), 0
+    started, sent, checked, alerted = time.monotonic(), 0, None, None
     while alive(a.pid):
+        if checked is None or time.monotonic() - checked >= 3600:  # keep the reservation ahead
+            checked = time.monotonic()
+            try:
+                changed, text = reservation.extend_if_needed()
+                if changed:
+                    print(f"{now()} heartbeat: {text}", flush=True)
+            except Exception as exc:  # noqa: BLE001
+                print(f"{now()} heartbeat: {exc}", flush=True)
+                if alerted is None or time.monotonic() - alerted >= a.every:
+                    alerted = time.monotonic()
+                    send("WARNING: could not extend the reservation", argv, a.log,
+                         f"{exc}\n\nThe phase stops when the reservation ends; extend it by hand (sudo lock extend --until ...).")
         time.sleep(30)
         if time.monotonic() - started >= (sent + 1) * a.every:
             sent += 1
