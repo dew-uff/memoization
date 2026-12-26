@@ -208,7 +208,10 @@ sudo lock stop                                   # at the end, unless STOP_LOCK_
 
 The log is `results/campaign/<UTC time>.log`. A reboot ends the reservation
 and the preparation: prepare the machine again and start the same command;
-the units already recorded are not run again.
+the units already recorded are not run again. With `RESUME_AFTER_REBOOT=1` in
+the campaign's command, the crontab line above does it by itself: it reserves
+the machine for 3 days, prepares it and starts the campaign again, trying every
+10 minutes while `lock` refuses because someone else is using the machine.
 
 **Results.** `results/runs/<configuration>/<experiment>/<unit>/repNN.json`, one
 per unit and repetition, with each run's printed time, wall time, CPU time,

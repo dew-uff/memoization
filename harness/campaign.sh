@@ -11,7 +11,9 @@
 # failure the reservation is kept, to resume (heartbeat.py keeps it 2 to 3 days
 # ahead while the campaign runs, then it ends by itself). VALIDATE, if set, runs
 # harness/validate.py <phase> --input all --jobs 4 $VALIDATE first, and the
-# campaign stops if any check fails. Start it after `sudo lock start` and
+# campaign stops if any check fails. RESUME_AFTER_REBOOT, if set, makes the
+# crontab's heartbeat.py --after-reboot reserve and prepare the machine and start
+# the campaign again after a reboot (a power cut). Start it after `sudo lock start` and
 # `sudo lock tune apply`, inside a tmux on the CPUs of the rest of the system,
 # so that it survives the end of the SSH session:
 #
@@ -26,8 +28,16 @@ LOG="results/campaign/$STAMP.log"
 exec > >(tee -a "$LOG") 2>&1
 
 rm -f results/campaign/exit
-python3 -c 'import json, sys; print(json.dumps({"pid": int(sys.argv[1]), "log": sys.argv[2], "started": sys.argv[3], "argv": sys.argv[4:]}))' \
-  $$ "$LOG" "$STAMP" "$@" > results/campaign/running
+# what heartbeat.py --after-reboot needs to report the campaign and, with RESUME_AFTER_REBOOT, to start it again
+write_state() {  # $1: the validation still to do
+  STATE_VALIDATE="$1" python3 -c 'import json, os, sys; e = os.environ.get; print(json.dumps({
+    "pid": int(sys.argv[1]), "log": sys.argv[2], "started": sys.argv[3], "argv": sys.argv[4:],
+    "resume": bool(e("RESUME_AFTER_REBOOT")), "env": {k: v for k, v in (("VALIDATE", e("STATE_VALIDATE")),
+    ("STOP_LOCK_AT_END", e("STOP_LOCK_AT_END")), ("EVERY", e("EVERY")), ("RESUME_AFTER_REBOOT", e("RESUME_AFTER_REBOOT"))) if v}}))' \
+    $$ "$LOG" "$STAMP" "${@:2}" > results/campaign/running.part &&
+    sync results/campaign/running.part && mv results/campaign/running.part results/campaign/running
+}
+write_state "${VALIDATE-}" "$@"
 python3 harness/heartbeat.py --pid $$ --log "$LOG" --every "${EVERY:-10800}" -- "$@" &
 
 echo "$(date -Is) campaign: run.py $*; VALIDATE=${VALIDATE-unset}; affinity $(taskset -cp $$ | sed 's/.*: //')"
@@ -37,6 +47,7 @@ if [ -n "${VALIDATE-}" ]; then
   # shellcheck disable=SC2086
   python3 harness/validate.py "$1" --input all --jobs 4 $VALIDATE || status=$?
   echo "$(date -Is) validation exit $status"
+  [ "$status" -ne 0 ] || write_state "" "$@"  # a restart does not validate again
 fi
 if [ "$status" -eq 0 ]; then
   python3 harness/run.py "$@" || status=$?

@@ -19,13 +19,18 @@ frequent where the evaluation runs.
 results/campaign/running holds the campaign that is running (its PID, log and
 arguments); campaign.sh removes it at the end. If it is still there at boot,
 the campaign was interrupted by the reboot: --after-reboot says so by e-mail
-(the reboot also ended the reservation and the preparation of the machine).
+(the reboot also ended the reservation and the preparation of the machine). If
+the campaign was started with RESUME_AFTER_REBOOT, it then reserves the machine
+for 3 days, prepares it and starts the same campaign in a tmux; while `lock`
+refuses (someone else reserved the machine or is using it), it tries again every
+10 minutes for 2 days. The units already recorded are not run again.
 """
 
 import argparse
 import datetime
 import json
 import os
+import shlex
 import socket
 import subprocess
 import sys
@@ -119,6 +124,81 @@ def alive(pid):
         return True
 
 
+def campaign_running(state):
+    """Whether the campaign of the state file is running (its PID may be another process's after a reboot)."""
+    try:
+        return b"campaign.sh" in Path(f"/proc/{state['pid']}/cmdline").read_bytes()
+    except OSError:
+        return False
+
+
+def prepare_machine():
+    """Reserve (3 days, extended as the campaign runs) and prepare the machine: the error, or None."""
+    if reservation.reservation_end() is None:
+        until = (datetime.datetime.now(reservation.BRT) + datetime.timedelta(hours=72)).strftime("%Y-%m-%d %H:00")
+        p = subprocess.run(["sudo", "-n", "lock", "start", "--until", until], capture_output=True, text=True)
+        if p.returncode != 0:
+            return f"`sudo lock start --until {until}` failed: {(p.stdout + p.stderr).strip()}"
+    p = subprocess.run(["sudo", "-n", "lock", "tune", "apply"], capture_output=True, text=True)
+    if p.returncode != 0:
+        return f"`sudo lock tune apply` failed: {(p.stdout + p.stderr).strip()}"
+    return None
+
+
+def after_reboot(retry_s=600, tries=288):
+    """Report the campaign a reboot interrupted and, if it asked for it, start it again."""
+    # cron gives neither lock's folder nor the user's systemd, which harness/common.py asks for Docker's processes
+    os.environ["PATH"] = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    os.environ.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    os.environ.setdefault("LANG", "C.UTF-8")
+    if not STATE.exists():
+        return
+    text = STATE.read_text()
+    state = json.loads(text)
+    if campaign_running(state):
+        return
+    argv, log = state["argv"], state["log"]
+    for _ in range(30):  # Docker may still be starting
+        if subprocess.run(["docker", "info"], capture_output=True).returncode == 0:
+            break
+        time.sleep(10)
+    resume = state.get("resume")
+    send("MACHINE REBOOTED: the campaign was interrupted", argv, log,
+         f"The machine rebooted (power cut?) while the campaign started at {state['started']} was running. "
+         "The reboot also ended the reservation and the preparation (lock). "
+         + ("The campaign will now be started again automatically; another message will confirm it. " if resume else
+            "To resume: sudo lock start, sudo lock tune apply, then the same campaign command; ")
+         + "The units already recorded are not run again.")  # fmt: skip
+    if not resume:
+        return
+    for attempt in range(tries):
+        if not STATE.exists() or STATE.read_text() != text:
+            print(f"{now()} after-reboot: the campaign was started or ended by hand; nothing to do", flush=True)
+            return
+        error = prepare_machine()
+        if error is None:
+            break
+        print(f"{now()} after-reboot: {error}", flush=True)
+        if attempt == 0:
+            send("campaign NOT restarted yet", argv, log,
+                 f"{error}\n\nTrying again every {retry_s // 60} minutes, for {tries * retry_s // 3600} hours.")
+        time.sleep(retry_s)
+    else:
+        send("campaign NOT restarted: start it by hand", argv, log, f"The last error: {error}")
+        return
+    rest = subprocess.run(["lock", "tune", "cpus", "--rest"], capture_output=True, text=True).stdout.strip()
+    command = shlex.join(["env", *(f"{k}={v}" for k, v in state["env"].items()), "harness/campaign.sh", *argv])
+    p = subprocess.run(["taskset", "-c", rest, "tmux", "new", "-d", "-s", "campanha", "-c", str(common.REPO), command],
+                       capture_output=True, text=True)  # fmt: skip
+    time.sleep(5)
+    started = p.returncode == 0 and STATE.exists() and STATE.read_text() != text
+    print(f"{now()} after-reboot: {'restarted' if started else 'NOT restarted'}: {command} {p.stderr}", flush=True)
+    if started:
+        send("campaign restarted after the reboot", argv, json.loads(STATE.read_text())["log"], f"Command: {command}")
+    else:
+        send("campaign NOT restarted: start it by hand", argv, log, f"Command: {command}\n{p.stdout}{p.stderr}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pid", type=int, help="the campaign's process")
@@ -129,13 +209,7 @@ def main():
     a = ap.parse_args()
 
     if a.after_reboot:
-        if not STATE.exists():
-            return
-        state = json.loads(STATE.read_text())
-        send("MACHINE REBOOTED: the campaign was interrupted", state["argv"], state["log"],
-             f"The machine rebooted (power cut?) while the campaign started at {state['started']} was running. "
-             "The reboot also ended the reservation and the preparation (lock). To resume: sudo lock start, "
-             "sudo lock tune apply, then the same campaign command; the units already recorded are not run again.")  # fmt: skip
+        after_reboot()
         return
 
     argv = a.argv[1:] if a.argv[:1] == ["--"] else a.argv
