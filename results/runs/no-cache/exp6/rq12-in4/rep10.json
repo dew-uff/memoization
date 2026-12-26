@@ -1,0 +1,103 @@
+{
+ "config": "no-cache",
+ "experiment": "exp6",
+ "unit": "rq12-in4",
+ "kind": "rq12",
+ "started_at": "2026-12-25T22:53:36+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.479,
+   "cpu": 0.058,
+   "stderr": ""
+  },
+  {
+   "step": "no-cache",
+   "input": 4,
+   "args": [
+    "600",
+    "1999901"
+   ],
+   "exit": 0,
+   "reported": 121.56575586495455,
+   "wall": 122.289,
+   "cpu": 121.88000000000001,
+   "output_as_no_cache": true,
+   "cache_bytes": 20640,
+   "stdout": "121.56574617500883\nTOTAL EXECUTION TIME: 121.56575586495455\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.001,
+   "3": 0.001,
+   "4": 0.0,
+   "5": 0.993,
+   "6": 0.0,
+   "7": 0.001,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 3699993,
+   "median": 3700000,
+   "max": 3700007
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 121.95,
+  "own_cpu_s": 121.938,
+  "foreign_on_run_cpu_s": 0.012,
+  "top_foreign": [
+   [
+    "containerd",
+    0.05
+   ],
+   [
+    "landscape-clien",
+    0.02
+   ],
+   [
+    "fail2ban-server",
+    0.02
+   ],
+   [
+    "dbus-daemon",
+    0.02
+   ],
+   [
+    "systemd-logind",
+    0.02
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 10,
+ "attempts": [
+  {
+   "started_at": "2026-12-25T22:53:36+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

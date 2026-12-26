@@ -1,0 +1,117 @@
+{
+ "config": "2-dict-fast+file+lazy-sequential",
+ "experiment": "exp4",
+ "unit": "rq12-in3",
+ "kind": "rq12",
+ "started_at": "2026-12-20T14:18:54+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.414,
+   "cpu": 0.057,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 3,
+   "args": [
+    "17000000"
+   ],
+   "exit": 0,
+   "reported": 107.07995240599848,
+   "wall": 107.538,
+   "cpu": 107.202,
+   "output_as_no_cache": true,
+   "cache_bytes": 20649,
+   "stdout": "TOTAL EXECUTION TIME: 107.07995240599848\n107.0799638350145\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 3,
+   "args": [
+    "17000000"
+   ],
+   "exit": 0,
+   "reported": 106.02976216800744,
+   "wall": 106.475,
+   "cpu": 106.152,
+   "output_as_no_cache": true,
+   "cache_bytes": 20649,
+   "stdout": "TOTAL EXECUTION TIME: 106.02976216800744\n106.02977438498056\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.001,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.001,
+   "5": 0.995,
+   "6": 0.0,
+   "7": 0.001,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.0
+  },
+  "freq_khz": {
+   "min": 3699992,
+   "median": 3700000,
+   "max": 3700467
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 213.44,
+  "own_cpu_s": 213.411,
+  "foreign_on_run_cpu_s": 0.029,
+  "top_foreign": [
+   [
+    "containerd",
+    0.07
+   ],
+   [
+    "landscape-clien",
+    0.05
+   ],
+   [
+    "dbus-daemon",
+    0.03
+   ],
+   [
+    "fail2ban-server",
+    0.03
+   ],
+   [
+    "landscape-monit",
+    0.03
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 7,
+ "attempts": [
+  {
+   "started_at": "2026-12-20T14:18:54+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

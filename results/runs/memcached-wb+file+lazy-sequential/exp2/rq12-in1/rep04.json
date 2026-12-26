@@ -1,0 +1,117 @@
+{
+ "config": "memcached-wb+file+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in1",
+ "kind": "rq12",
+ "started_at": "2026-12-15T04:33:37+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.864,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 1,
+   "args": [
+    "input11.txt"
+   ],
+   "exit": 0,
+   "reported": 33.71040495496709,
+   "wall": 34.171,
+   "cpu": 33.815,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "16.90369121101685\n16.76656885095872\n\nTOTAL EXECUTION TIME: 33.71040495496709\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 1,
+   "args": [
+    "input11.txt"
+   ],
+   "exit": 0,
+   "reported": 4.757397288107313,
+   "wall": 5.247,
+   "cpu": 4.888,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "2.3746336799813434\n2.3684444550890476\n\nTOTAL EXECUTION TIME: 4.757397288107313\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.002,
+   "1": 0.002,
+   "2": 0.001,
+   "3": 0.003,
+   "4": 0.001,
+   "5": 0.963,
+   "6": 0.003,
+   "7": 0.002,
+   "8": 0.001,
+   "9": 0.002,
+   "10": 0.002
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700005
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.001,
+  "run_cpu_busy_s": 38.78,
+  "own_cpu_s": 38.765,
+  "foreign_on_run_cpu_s": 0.015,
+  "top_foreign": [
+   [
+    "dbus-daemon",
+    0.01
+   ],
+   [
+    "memcached",
+    0.01
+   ],
+   [
+    "landscape-monit",
+    0.01
+   ],
+   [
+    "systemd",
+    0.01
+   ],
+   [
+    "landscape-broke",
+    0.01
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 4,
+ "attempts": [
+  {
+   "started_at": "2026-12-15T04:33:37+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

@@ -1,0 +1,162 @@
+{
+ "config": "no-cache",
+ "experiment": "exp2",
+ "unit": "rq3-order1",
+ "kind": "rq3",
+ "started_at": "2026-12-18T17:44:26+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.976,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "input1",
+   "input": 1,
+   "args": [
+    "input11.txt"
+   ],
+   "exit": 0,
+   "reported": 30.229329175999737,
+   "wall": 30.891,
+   "cpu": 30.354,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "15.196451789001003\n15.03286244100309\n\nTOTAL EXECUTION TIME: 30.229329175999737\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in no-cache mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input2",
+   "input": 2,
+   "args": [
+    "input12.txt"
+   ],
+   "exit": 0,
+   "reported": 59.37712288800685,
+   "wall": 59.948,
+   "cpu": 59.5,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "29.709754198993323\n29.667353639000794\n\nTOTAL EXECUTION TIME: 59.37712288800685\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in no-cache mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input3",
+   "input": 3,
+   "args": [
+    "input13.txt"
+   ],
+   "exit": 0,
+   "reported": 79.83644873400044,
+   "wall": 80.287,
+   "cpu": 79.956,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "40.149273775998154\n39.68715901201358\n\nTOTAL EXECUTION TIME: 79.83644873400044\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in no-cache mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input4",
+   "input": 4,
+   "args": [
+    "input14.txt"
+   ],
+   "exit": 0,
+   "reported": 100.27158412200515,
+   "wall": 100.713,
+   "cpu": 100.39,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "50.20235026499722\n50.06921848699858\n\nTOTAL EXECUTION TIME: 100.27158412200515\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in no-cache mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input5",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "exit": 0,
+   "reported": 131.98167114400712,
+   "wall": 132.443,
+   "cpu": 132.1,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "66.15823335999448\n65.82342240901198\n\nTOTAL EXECUTION TIME: 131.98167114400712\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in no-cache mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.002,
+   "3": 0.001,
+   "4": 0.001,
+   "5": 0.993,
+   "6": 0.0,
+   "7": 0.0,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.0
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700571
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 402.41,
+  "own_cpu_s": 402.362,
+  "foreign_on_run_cpu_s": 0.048,
+  "top_foreign": [
+   [
+    "containerd",
+    0.15
+   ],
+   [
+    "landscape-clien",
+    0.1
+   ],
+   [
+    "fail2ban-server",
+    0.08
+   ],
+   [
+    "landscape-monit",
+    0.08
+   ],
+   [
+    "dbus-daemon",
+    0.06
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 6,
+ "attempts": [
+  {
+   "started_at": "2026-12-18T17:44:26+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

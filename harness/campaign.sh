@@ -43,9 +43,10 @@ if [ "$status" -eq 0 ]; then
   echo "$(date -Is) run.py exit $status"
 fi
 echo "$status" > results/campaign/exit
-rm -f results/campaign/running
 if [ "$status" -eq 0 ] && [ -n "${STOP_LOCK_AT_END-}" ]; then
   echo "$(date -Is) releasing the machine: sudo lock stop"
   sudo -n lock stop || echo "$(date -Is) sudo lock stop failed"
 fi
+# tells heartbeat.py that the campaign ended: it sends the last e-mail and exits
+rm -f results/campaign/running
 wait

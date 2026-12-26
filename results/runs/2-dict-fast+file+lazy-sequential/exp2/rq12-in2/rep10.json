@@ -1,0 +1,117 @@
+{
+ "config": "2-dict-fast+file+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in2",
+ "kind": "rq12",
+ "started_at": "2026-12-25T06:45:57+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.897,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 2,
+   "args": [
+    "input12.txt"
+   ],
+   "exit": 0,
+   "reported": 67.13747078704182,
+   "wall": 67.648,
+   "cpu": 67.264,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "33.69550962606445\n33.439734529005364\n\nTOTAL EXECUTION TIME: 67.13747078704182\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 2,
+   "args": [
+    "input12.txt"
+   ],
+   "exit": 0,
+   "reported": 9.699208447011188,
+   "wall": 10.175,
+   "cpu": 9.827,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "4.853300429997034\n4.8438775551039726\n\nTOTAL EXECUTION TIME: 9.699208447011188\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.001,
+   "2": 0.001,
+   "3": 0.001,
+   "4": 0.001,
+   "5": 0.98,
+   "6": 0.001,
+   "7": 0.002,
+   "8": 0.001,
+   "9": 0.001,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 3699993,
+   "median": 3700000,
+   "max": 3700590
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 77.18,
+  "own_cpu_s": 77.153,
+  "foreign_on_run_cpu_s": 0.027,
+  "top_foreign": [
+   [
+    "landscape-monit",
+    0.02
+   ],
+   [
+    "fail2ban-server",
+    0.02
+   ],
+   [
+    "landscape-clien",
+    0.02
+   ],
+   [
+    "containerd",
+    0.02
+   ],
+   [
+    "NetworkManager",
+    0.01
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 10,
+ "attempts": [
+  {
+   "started_at": "2026-12-25T06:45:57+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

@@ -1,0 +1,117 @@
+{
+ "config": "memcached-wb+file+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in5",
+ "kind": "rq12",
+ "started_at": "2026-12-23T16:38:31+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.892,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "exit": 0,
+   "reported": 147.2718496680027,
+   "wall": 147.726,
+   "cpu": 147.392,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "73.79949707898777\n73.45769675401971\n\nTOTAL EXECUTION TIME: 147.2718496680027\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "exit": 0,
+   "reported": 20.87022783595603,
+   "wall": 21.325,
+   "cpu": 20.997,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "10.435660130926408\n10.420321379089728\n\nTOTAL EXECUTION TIME: 20.87022783595603\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.001,
+   "2": 0.001,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.992,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.001,
+   "10": 0.0
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700006
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 168.5,
+  "own_cpu_s": 168.451,
+  "foreign_on_run_cpu_s": 0.049,
+  "top_foreign": [
+   [
+    "containerd",
+    0.06
+   ],
+   [
+    "landscape-monit",
+    0.04
+   ],
+   [
+    "landscape-clien",
+    0.03
+   ],
+   [
+    "dbus-daemon",
+    0.03
+   ],
+   [
+    "fail2ban-server",
+    0.03
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 9,
+ "attempts": [
+  {
+   "started_at": "2026-12-23T16:38:31+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

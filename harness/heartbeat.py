@@ -140,7 +140,8 @@ def main():
 
     argv = a.argv[1:] if a.argv[:1] == ["--"] else a.argv
     started, sent, checked, alerted = time.monotonic(), 0, None, None
-    while alive(a.pid):
+    # campaign.sh waits for this process: its end is the removal of STATE, not only the end of its PID
+    while alive(a.pid) and STATE.exists():
         if checked is None or time.monotonic() - checked >= 3600:  # keep the reservation ahead
             checked = time.monotonic()
             try:

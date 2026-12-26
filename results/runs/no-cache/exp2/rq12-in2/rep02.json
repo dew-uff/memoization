@@ -1,0 +1,102 @@
+{
+ "config": "no-cache",
+ "experiment": "exp2",
+ "unit": "rq12-in2",
+ "kind": "rq12",
+ "started_at": "2026-12-11T23:23:37+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.884,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "no-cache",
+   "input": 2,
+   "args": [
+    "input12.txt"
+   ],
+   "exit": 0,
+   "reported": 59.58892438199837,
+   "wall": 60.047,
+   "cpu": 59.713,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "29.863279333920218\n29.72562858799938\n\nTOTAL EXECUTION TIME: 59.58892438199837\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in no-cache mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.001,
+   "2": 0.0,
+   "3": 0.001,
+   "4": 0.001,
+   "5": 0.981,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.001,
+   "10": 0.002
+  },
+  "freq_khz": {
+   "min": 3699992,
+   "median": 3700000,
+   "max": 3700529
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 59.8,
+  "own_cpu_s": 59.775,
+  "foreign_on_run_cpu_s": 0.025,
+  "top_foreign": [
+   [
+    "containerd",
+    0.03
+   ],
+   [
+    "dbus-daemon",
+    0.02
+   ],
+   [
+    "landscape-broke",
+    0.01
+   ],
+   [
+    "upsmon",
+    0.01
+   ],
+   [
+    "landscape-monit",
+    0.01
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 2,
+ "attempts": [
+  {
+   "started_at": "2026-12-11T23:23:37+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

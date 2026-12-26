@@ -1,0 +1,119 @@
+{
+ "config": "0-dict+file+lazy-sequential",
+ "experiment": "exp6",
+ "unit": "rq12-in3",
+ "kind": "rq12",
+ "started_at": "2026-12-15T20:44:19+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.412,
+   "cpu": 0.058,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 3,
+   "args": [
+    "600",
+    "1420000"
+   ],
+   "exit": 0,
+   "reported": 87.41086027096026,
+   "wall": 88.068,
+   "cpu": 87.72999999999999,
+   "output_as_no_cache": true,
+   "cache_bytes": 11381108,
+   "stdout": "87.40888862602878\nTOTAL EXECUTION TIME: 87.41086027096026\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 3,
+   "args": [
+    "600",
+    "1420000"
+   ],
+   "exit": 0,
+   "reported": 0.007246344001032412,
+   "wall": 0.668,
+   "cpu": 0.33399999999999996,
+   "output_as_no_cache": true,
+   "cache_bytes": 11381108,
+   "stdout": "0.0052827439503744245\nTOTAL EXECUTION TIME: 0.007246344001032412\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.003,
+   "2": 0.001,
+   "3": 0.005,
+   "4": 0.006,
+   "5": 0.989,
+   "6": 0.003,
+   "7": 0.002,
+   "8": 0.001,
+   "9": 0.056,
+   "10": 0.002
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700003
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.053,
+  "run_cpu_busy_s": 88.14,
+  "own_cpu_s": 88.122,
+  "foreign_on_run_cpu_s": 0.018,
+  "top_foreign": [
+   [
+    "landscape-packa",
+    4.55
+   ],
+   [
+    "containerd",
+    0.03
+   ],
+   [
+    "systemd",
+    0.03
+   ],
+   [
+    "dbus-daemon",
+    0.02
+   ],
+   [
+    "landscape-clien",
+    0.02
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 4,
+ "attempts": [
+  {
+   "started_at": "2026-12-15T20:44:19+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

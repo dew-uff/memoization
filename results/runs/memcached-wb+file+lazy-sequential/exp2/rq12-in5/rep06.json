@@ -1,0 +1,117 @@
+{
+ "config": "memcached-wb+file+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in5",
+ "kind": "rq12",
+ "started_at": "2026-12-18T16:56:15+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.892,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "exit": 0,
+   "reported": 147.54687697000918,
+   "wall": 148.098,
+   "cpu": 147.666,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "73.98625567599083\n73.54599161200167\n\nTOTAL EXECUTION TIME: 147.54687697000918\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "exit": 0,
+   "reported": 20.805555644998094,
+   "wall": 21.384,
+   "cpu": 20.933,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "10.396749981999164\n10.394612895004684\n\nTOTAL EXECUTION TIME: 20.805555644998094\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.003,
+   "2": 0.001,
+   "3": 0.002,
+   "4": 0.002,
+   "5": 0.99,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.003,
+   "10": 0.0
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700523
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.003,
+  "run_cpu_busy_s": 168.69,
+  "own_cpu_s": 168.661,
+  "foreign_on_run_cpu_s": 0.029,
+  "top_foreign": [
+   [
+    "containerd",
+    0.07
+   ],
+   [
+    "landscape-broke",
+    0.06
+   ],
+   [
+    "landscape-monit",
+    0.06
+   ],
+   [
+    "landscape-clien",
+    0.05
+   ],
+   [
+    "systemd",
+    0.04
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 6,
+ "attempts": [
+  {
+   "started_at": "2026-12-18T16:56:15+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

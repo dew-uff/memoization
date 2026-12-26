@@ -1,0 +1,162 @@
+{
+ "config": "2-dict-fast+file+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq3-order3",
+ "kind": "rq3",
+ "started_at": "2026-12-18T16:27:14+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.901,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "input2",
+   "input": 2,
+   "args": [
+    "input12.txt"
+   ],
+   "exit": 0,
+   "reported": 67.66976874299871,
+   "wall": 68.131,
+   "cpu": 67.79599999999999,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "33.77050727599999\n33.89706431799277\n\nTOTAL EXECUTION TIME: 67.66976874299871\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input3",
+   "input": 3,
+   "args": [
+    "input13.txt"
+   ],
+   "exit": 0,
+   "reported": 88.26980460599589,
+   "wall": 88.79,
+   "cpu": 88.392,
+   "output_as_no_cache": true,
+   "cache_bytes": 20943,
+   "stdout": "44.331325163002475\n43.936269534999155\n\nTOTAL EXECUTION TIME: 88.26980460599589\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input5",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "exit": 0,
+   "reported": 147.01559329799784,
+   "wall": 147.612,
+   "cpu": 147.135,
+   "output_as_no_cache": true,
+   "cache_bytes": 20991,
+   "stdout": "73.87387333500374\n73.13950579399534\n\nTOTAL EXECUTION TIME: 147.01559329799784\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input4",
+   "input": 4,
+   "args": [
+    "input14.txt"
+   ],
+   "exit": 0,
+   "reported": 112.20751393200771,
+   "wall": 112.68,
+   "cpu": 112.32799999999999,
+   "output_as_no_cache": true,
+   "cache_bytes": 21039,
+   "stdout": "56.06364180101082\n56.14166326899431\n\nTOTAL EXECUTION TIME: 112.20751393200771\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input1",
+   "input": 1,
+   "args": [
+    "input11.txt"
+   ],
+   "exit": 0,
+   "reported": 33.61050999999861,
+   "wall": 34.06,
+   "cpu": 33.738,
+   "output_as_no_cache": true,
+   "cache_bytes": 21087,
+   "stdout": "16.83445844700327\n16.773857653999585\n\nTOTAL EXECUTION TIME: 33.61050999999861\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.002,
+   "5": 0.994,
+   "6": 0.0,
+   "7": 0.001,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700005
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 449.53,
+  "own_cpu_s": 449.451,
+  "foreign_on_run_cpu_s": 0.079,
+  "top_foreign": [
+   [
+    "containerd",
+    0.17
+   ],
+   [
+    "landscape-clien",
+    0.1
+   ],
+   [
+    "fail2ban-server",
+    0.09
+   ],
+   [
+    "landscape-broke",
+    0.08
+   ],
+   [
+    "landscape-monit",
+    0.08
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 6,
+ "attempts": [
+  {
+   "started_at": "2026-12-18T16:27:14+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

@@ -1,0 +1,117 @@
+{
+ "config": "2-dict-fast+file+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in1",
+ "kind": "rq12",
+ "started_at": "2026-12-20T06:57:06+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.864,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 1,
+   "args": [
+    "input11.txt"
+   ],
+   "exit": 0,
+   "reported": 33.71308030700311,
+   "wall": 34.156,
+   "cpu": 33.840999999999994,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "16.819970053009456\n16.89091495098546\n\nTOTAL EXECUTION TIME: 33.71308030700311\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 1,
+   "args": [
+    "input11.txt"
+   ],
+   "exit": 0,
+   "reported": 4.7177896139910445,
+   "wall": 5.167,
+   "cpu": 4.845,
+   "output_as_no_cache": true,
+   "cache_bytes": 20895,
+   "stdout": "2.360124650003854\n2.35565209100605\n\nTOTAL EXECUTION TIME: 4.7177896139910445\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.002,
+   "2": 0.002,
+   "3": 0.001,
+   "4": 0.001,
+   "5": 0.964,
+   "6": 0.002,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.002,
+   "10": 0.004
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3701013
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.003,
+  "run_cpu_busy_s": 38.76,
+  "own_cpu_s": 38.748,
+  "foreign_on_run_cpu_s": 0.012,
+  "top_foreign": [
+   [
+    "landscape-broke",
+    0.05
+   ],
+   [
+    "containerd",
+    0.02
+   ],
+   [
+    "systemd-journal",
+    0.01
+   ],
+   [
+    "dbus-daemon",
+    0.01
+   ],
+   [
+    "upsd",
+    0.01
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 7,
+ "attempts": [
+  {
+   "started_at": "2026-12-20T06:57:06+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

@@ -1,0 +1,103 @@
+{
+ "config": "no-cache",
+ "experiment": "exp1",
+ "unit": "rq12-in5",
+ "kind": "rq12",
+ "started_at": "2026-12-21T21:31:49+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.441,
+   "cpu": 0.072,
+   "stderr": ""
+  },
+  {
+   "step": "no-cache",
+   "input": 5,
+   "args": [
+    "105",
+    "0.00008"
+   ],
+   "exit": 0,
+   "reported": 118.11404618201777,
+   "wall": 118.558,
+   "cpu": 118.23400000000001,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "116.2989945760346\n1.8150347159826197\nTOTAL EXECUTION TIME: 118.11404618201777\n",
+   "stderr": ""
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.0,
+   "2": 0.001,
+   "3": 0.002,
+   "4": 0.0,
+   "5": 0.994,
+   "6": 0.0,
+   "7": 0.0,
+   "8": 0.001,
+   "9": 0.0,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 3699997,
+   "median": 3700000,
+   "max": 3700003
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 118.32,
+  "own_cpu_s": 118.306,
+  "foreign_on_run_cpu_s": 0.014,
+  "top_foreign": [
+   [
+    "landscape-clien",
+    0.03
+   ],
+   [
+    "containerd",
+    0.03
+   ],
+   [
+    "landscape-monit",
+    0.02
+   ],
+   [
+    "memcached",
+    0.02
+   ],
+   [
+    "landscape-manag",
+    0.01
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 8,
+ "attempts": [
+  {
+   "started_at": "2026-12-21T21:31:49+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

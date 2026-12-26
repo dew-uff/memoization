@@ -1,0 +1,5 @@
+running build_ext
+building 'generic' extension
+gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I/usr/local/lib/python3.13/site-packages/numpy/_core/include -I/usr/local/include/python3.13 -c generic.c -o build/temp.linux-x86_64-cpython-313/generic.o
+gcc -shared build/temp.linux-x86_64-cpython-313/generic.o -L/usr/local/lib -o build/lib.linux-x86_64-cpython-313/generic.cpython-313-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-313/generic.cpython-313-x86_64-linux-gnu.so -> 

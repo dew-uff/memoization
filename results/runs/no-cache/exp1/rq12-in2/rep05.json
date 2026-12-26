@@ -1,0 +1,103 @@
+{
+ "config": "no-cache",
+ "experiment": "exp1",
+ "unit": "rq12-in2",
+ "kind": "rq12",
+ "started_at": "2026-12-16T18:54:46+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.429,
+   "cpu": 0.072,
+   "stderr": ""
+  },
+  {
+   "step": "no-cache",
+   "input": 2,
+   "args": [
+    "105",
+    "0.002"
+   ],
+   "exit": 0,
+   "reported": 48.61254296009429,
+   "wall": 49.061,
+   "cpu": 48.737,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "48.03804974001832\n0.5744554009288549\nTOTAL EXECUTION TIME: 48.61254296009429\n",
+   "stderr": ""
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.002,
+   "1": 0.0,
+   "2": 0.002,
+   "3": 0.001,
+   "4": 0.001,
+   "5": 0.986,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.0,
+   "9": 0.001,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 3699996,
+   "median": 3700000,
+   "max": 3700003
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 48.82,
+  "own_cpu_s": 48.809,
+  "foreign_on_run_cpu_s": 0.011,
+  "top_foreign": [
+   [
+    "rsyslogd",
+    0.01
+   ],
+   [
+    "systemd-logind",
+    0.01
+   ],
+   [
+    "dockerd",
+    0.01
+   ],
+   [
+    "containerd",
+    0.01
+   ],
+   [
+    "memcached",
+    0.01
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 5,
+ "attempts": [
+  {
+   "started_at": "2026-12-16T18:54:46+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

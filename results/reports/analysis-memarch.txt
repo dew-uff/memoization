@@ -1,0 +1,179 @@
+Statistical analysis of phase memarch: NC = no-cache, NDS = 0-dict+file+lazy-sequential, 2OHT = 2-dict-fast+file+lazy-sequential, MCWB = memcached-wb+file+lazy-sequential
+Repetitions recorded: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (each value: the median over them).
+Paired values: RQ1 45/45, RQ2 45/45, RQ3 45/45
+
+==============================================================================
+RQ1: n = 45 paired values, k = 4 approaches
+==============================================================================
+Shapiro-Wilk: 5 of 6 pairwise differences not normal (p < 0.05).
+Friedman: chi2(3) = 11.7467, p = 0.008303, N = 45; Kendall's W = 0.087.
+
+Wilcoxon signed-rank, Holm-corrected p, and rank-biserial effect (positive: second approach faster):
+      NC vs NDS    p = 0.4504 not significant  r = -0.210 (small)
+      NC vs 2OHT   p = 0.0622 not significant  r = -0.418 (medium)
+      NC vs MCWB   p = 0.1677 not significant  r = -0.328 (medium)
+     NDS vs 2OHT   p = 0.0622 not significant  r = -0.424 (medium)
+     NDS vs MCWB   p = 0.0009 significant      r = -0.625 (large)
+    2OHT vs MCWB   p = 0.4504 not significant  r = -0.196 (small)
+
+Effect sizes as the article's table (positive: the row approach was faster in most executions; * significant):
+                NC       NDS      2OHT
+     NDS   -0.210 
+    2OHT   -0.418    -0.424 
+    MCWB   -0.328    -0.625*   -0.196 
+
+Average rank (ties ranked min; 1 = fastest):
+     NDS 2.133
+      NC 2.244
+    2OHT 2.667
+    MCWB 2.956
+
+Descriptive statistics against no-cache (overhead):
+                               NDS      2OHT      MCWB
+  Absolute overhead (s)
+    Minimum                   -5.9      -3.3      -5.0
+    Median                     0.2       0.2       0.2
+    Mean                       2.1       2.6       2.7
+    Maximum                   25.7      25.8      26.8
+    Standard deviation         6.4       6.2       6.5
+  Relative overhead (%)
+    First quartile            -0.8      -0.2      -0.5
+    Median                     0.3       0.2       0.2
+    Third quartile             0.8       1.6       1.9
+    Maximum                   12.6      12.7      12.9
+
+  % LaTeX rows
+  \multicolumn{4}{l}{\textit{Absolute overhead (s)}} \\
+  Minimum & -5.9 & -3.3 & -5.0 \\
+  Median & 0.2 & 0.2 & 0.2 \\
+  Mean & 2.1 & 2.6 & 2.7 \\
+  Maximum & 25.7 & 25.8 & 26.8 \\
+  Standard deviation & 6.4 & 6.2 & 6.5 \\
+  \midrule
+  \multicolumn{4}{l}{\textit{Relative overhead (\%)}} \\
+  First quartile & -0.8 & -0.2 & -0.5 \\
+  Median & 0.3 & 0.2 & 0.2 \\
+  Third quartile & 0.8 & 1.6 & 1.9 \\
+  Maximum & 12.6 & 12.7 & 12.9 \\
+  \midrule
+
+==============================================================================
+RQ2: n = 45 paired values, k = 4 approaches
+==============================================================================
+Shapiro-Wilk: 6 of 6 pairwise differences not normal (p < 0.05).
+Friedman: chi2(3) = 65.2133, p = 4.516e-14, N = 45; Kendall's W = 0.483.
+
+Wilcoxon signed-rank, Holm-corrected p, and rank-biserial effect (positive: second approach faster):
+      NC vs NDS    p = 0.0000 significant      r = +0.905 (large)
+      NC vs 2OHT   p = 0.0000 significant      r = +0.905 (large)
+      NC vs MCWB   p = 0.0000 significant      r = +0.818 (large)
+     NDS vs 2OHT   p = 0.7799 not significant  r = -0.049 (negligible)
+     NDS vs MCWB   p = 0.0000 significant      r = -0.845 (large)
+    2OHT vs MCWB   p = 0.0000 significant      r = -0.782 (large)
+
+Effect sizes as the article's table (positive: the row approach was faster in most executions; * significant):
+                NC       NDS      2OHT
+     NDS   +0.905*
+    2OHT   +0.905*   -0.049 
+    MCWB   +0.818*   -0.845*   -0.782*
+
+Average rank (ties ranked min; 1 = fastest):
+     NDS 1.711
+    2OHT 1.756
+    MCWB 3.089
+      NC 3.444
+
+Descriptive statistics against no-cache (time_reduction):
+                               NDS      2OHT      MCWB
+  Time saved (s)
+    Minimum                   -3.6      -2.1      -2.3
+    Median                    35.4      35.0      34.9
+    Mean                      78.1      78.1      77.7
+    Maximum                  509.5     509.5     508.4
+    Standard deviation       106.1     106.1     106.0
+  Time reduction (%)
+    First quartile             1.2       1.2       0.0
+    Median                    67.2      67.4      66.9
+    Third quartile            99.4      99.4      99.2
+    Maximum                  100.0     100.0     100.0
+    Median speedup           3.05x     3.06x     3.02x
+
+  % LaTeX rows
+  \multicolumn{4}{l}{\textit{Time saved (s)}} \\
+  Minimum & -3.6 & -2.1 & -2.3 \\
+  Median & 35.4 & 35.0 & 34.9 \\
+  Mean & 78.1 & 78.1 & 77.7 \\
+  Maximum & 509.5 & 509.5 & 508.4 \\
+  Standard deviation & 106.1 & 106.1 & 106.0 \\
+  \midrule
+  \multicolumn{4}{l}{\textit{Time reduction (\%)}} \\
+  First quartile & 1.2 & 1.2 & 0.0 \\
+  Median & 67.2 & 67.4 & 66.9 \\
+  Third quartile & 99.4 & 99.4 & 99.2 \\
+  Maximum & 100.0 & 100.0 & 100.0 \\
+  \midrule
+
+==============================================================================
+RQ3: n = 45 paired values, k = 4 approaches
+==============================================================================
+Shapiro-Wilk: 6 of 6 pairwise differences not normal (p < 0.05).
+Friedman: chi2(3) = 18.4133, p = 0.0003614, N = 45; Kendall's W = 0.136.
+
+Wilcoxon signed-rank, Holm-corrected p, and rank-biserial effect (positive: second approach faster):
+      NC vs NDS    p = 0.0317 significant      r = +0.449 (medium)
+      NC vs 2OHT   p = 0.0931 not significant  r = +0.368 (medium)
+      NC vs MCWB   p = 0.1413 not significant  r = +0.310 (medium)
+     NDS vs 2OHT   p = 0.1413 not significant  r = -0.277 (small)
+     NDS vs MCWB   p = 0.0000 significant      r = -0.786 (large)
+    2OHT vs MCWB   p = 0.0181 significant      r = -0.490 (medium)
+
+Effect sizes as the article's table (positive: the row approach was faster in most executions; * significant):
+                NC       NDS      2OHT
+     NDS   +0.449*
+    2OHT   +0.368    -0.277 
+    MCWB   +0.310    -0.786*   -0.490*
+
+Average rank (ties ranked min; 1 = fastest):
+     NDS 1.956
+    2OHT 2.244
+      NC 2.889
+    MCWB 2.911
+
+Descriptive statistics against no-cache (time_reduction):
+                               NDS      2OHT      MCWB
+  Time saved (s)
+    Minimum                  -49.4     -49.3     -50.5
+    Median                     2.0       1.0       1.1
+    Mean                      87.3      86.5      84.8
+    Maximum                  462.2     462.0     460.3
+    Standard deviation       158.5     158.3     158.6
+  Time reduction (%)
+    First quartile            -0.3      -0.3      -0.5
+    Median                     0.4       0.2       0.2
+    Third quartile            32.4      32.2      32.3
+    Maximum                   66.2      65.4      65.0
+    Median speedup           1.00x     1.00x     1.00x
+
+  % LaTeX rows
+  \multicolumn{4}{l}{\textit{Time saved (s)}} \\
+  Minimum & -49.4 & -49.3 & -50.5 \\
+  Median & 2.0 & 1.0 & 1.1 \\
+  Mean & 87.3 & 86.5 & 84.8 \\
+  Maximum & 462.2 & 462.0 & 460.3 \\
+  Standard deviation & 158.5 & 158.3 & 158.6 \\
+  \midrule
+  \multicolumn{4}{l}{\textit{Time reduction (\%)}} \\
+  First quartile & -0.3 & -0.3 & -0.5 \\
+  Median & 0.4 & 0.2 & 0.2 \\
+  Third quartile & 32.4 & 32.2 & 32.3 \\
+  Maximum & 66.2 & 65.4 & 65.0 \\
+  \midrule
+
+==============================================================================
+Suggested choice (the hierarchy agreed for the evaluation; the choice is the authors')
+==============================================================================
+RQ3, among NDS, 2OHT, MCWB:
+  significant wins minus losses: NDS +1, 2OHT +1, MCWB -2 -> NDS, 2OHT
+  smallest effect in its favour against the others: NDS +0.277, 2OHT -0.277 -> NDS (at least small against every other)
+
+-> NDS (0-dict+file+lazy-sequential)

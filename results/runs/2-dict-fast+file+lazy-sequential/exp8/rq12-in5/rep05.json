@@ -1,0 +1,117 @@
+{
+ "config": "2-dict-fast+file+lazy-sequential",
+ "experiment": "exp8",
+ "unit": "rq12-in5",
+ "kind": "rq12",
+ "started_at": "2026-12-18T02:34:21+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.434,
+   "cpu": 0.086,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 5,
+   "args": [
+    "820000"
+   ],
+   "exit": 0,
+   "reported": 148.9903080810036,
+   "wall": 151.798,
+   "cpu": 150.82999999999998,
+   "output_as_no_cache": true,
+   "cache_bytes": 40956861,
+   "stdout": "Time axis values sorted in ascending order\nTime axis values sorted in ascending order\nTime axis values sorted in ascending order\nTime axis values sorted in ascending order\nTime axis values sorted in ascending order\nODP 925 tau is : 6\nInitial density is 0.0233\nInitial density is not within the tolerance window, searching...\nEpsilon: 1.0000, Density: 0.0233\nEpsilon: 1.1336, Density: 0.0538\nEpsilon: 1.1336, Density: 0.0538.\nODP 927 tau is : 4\nInitial density is 0.0347\nInitial density is not within the tolerance window, searching...\nEpsilon: 1.0000, Density: 0.0347\nEpsilon: 1.0763, Density: 0.0535\nEpsilon: 1.0763, Density: 0.0535.\nODP 929 tau is : 4\nInitial density is 0.0406\nInitial density is within the tolerance window!\nODP 846 tau is : 7\nInitial density is 0.1115\nInitial density is not within the tolerance window, searching...\nEpsilon: 0.3852, Density: 0.0014\nEpsilon: 0.8709, Density: 0.0460\nEpsilon: 0.8709, Density: 0.0460.\nODP 849 tau is : 4\nInitial density is 0.1233\nInitial density is not within the tolerance window, searching...\nEpsilon: 0.2669, Density: 0.0011\nEpsilon: 0.7561, Density: 0.0191\nEpsilon: 0.7561, Density: 0.0191\nEpsilon: 0.9105, Density: 0.0682\nEpsilon: 0.9105, Density: 0.0682\nEpsilon: 0.8195, Density: 0.0333\nEpsilon: 0.8195, Density: 0.0333\nEpsilon: 0.9029, Density: 0.0645\nEpsilon: 0.9029, Density: 0.0645\nEpsilon: 0.8302, Density: 0.0366\nEpsilon: 0.8302, Density: 0.0366\nEpsilon: 0.8972, Density: 0.0619\nEpsilon: 0.8972, Density: 0.0619\nEpsilon: 0.8377, Density: 0.0388\nEpsilon: 0.8377, Density: 0.0388\nEpsilon: 0.8935, Density: 0.0602\nEpsilon: 0.8935, Density: 0.0602\nEpsilon: 0.8427, Density: 0.0404\nEpsilon: 0.8427, Density: 0.0404.\n888.6147397618372\n75.95835722258346\nTOTAL EXECUTION TIME: 148.9903080810036\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 5,
+   "args": [
+    "820000"
+   ],
+   "exit": 0,
+   "reported": 112.62828109700058,
+   "wall": 115.628,
+   "cpu": 115.05300000000001,
+   "output_as_no_cache": true,
+   "cache_bytes": 40956861,
+   "stdout": "Time axis values sorted in ascending order\nTime axis values sorted in ascending order\nTime axis values sorted in ascending order\nTime axis values sorted in ascending order\nTime axis values sorted in ascending order\nODP 925 tau is : 6\nInitial density is 0.0233\nInitial density is not within the tolerance window, searching...\nEpsilon: 1.0000, Density: 0.0233\nEpsilon: 1.1336, Density: 0.0538\nEpsilon: 1.1336, Density: 0.0538.\nODP 927 tau is : 4\nInitial density is 0.0347\nInitial density is not within the tolerance window, searching...\nEpsilon: 1.0000, Density: 0.0347\nEpsilon: 1.0763, Density: 0.0535\nEpsilon: 1.0763, Density: 0.0535.\nODP 929 tau is : 4\nInitial density is 0.0406\nInitial density is within the tolerance window!\nODP 846 tau is : 7\nInitial density is 0.1115\nInitial density is not within the tolerance window, searching...\nEpsilon: 0.3852, Density: 0.0014\nEpsilon: 0.8709, Density: 0.0460\nEpsilon: 0.8709, Density: 0.0460.\nODP 849 tau is : 4\nInitial density is 0.1233\nInitial density is not within the tolerance window, searching...\nEpsilon: 0.2669, Density: 0.0011\nEpsilon: 0.7561, Density: 0.0191\nEpsilon: 0.7561, Density: 0.0191\nEpsilon: 0.9105, Density: 0.0682\nEpsilon: 0.9105, Density: 0.0682\nEpsilon: 0.8195, Density: 0.0333\nEpsilon: 0.8195, Density: 0.0333\nEpsilon: 0.9029, Density: 0.0645\nEpsilon: 0.9029, Density: 0.0645\nEpsilon: 0.8302, Density: 0.0366\nEpsilon: 0.8302, Density: 0.0366\nEpsilon: 0.8972, Density: 0.0619\nEpsilon: 0.8972, Density: 0.0619\nEpsilon: 0.8377, Density: 0.0388\nEpsilon: 0.8377, Density: 0.0388\nEpsilon: 0.8935, Density: 0.0602\nEpsilon: 0.8935, Density: 0.0602\nEpsilon: 0.8427, Density: 0.0404\nEpsilon: 0.8427, Density: 0.0404.\n888.6147397618372\n75.95835722258346\nTOTAL EXECUTION TIME: 112.62828109700058\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.002,
+   "3": 0.0,
+   "4": 0.001,
+   "5": 0.993,
+   "6": 0.0,
+   "7": 0.0,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.0
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700007
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.003,
+  "run_cpu_busy_s": 266.0,
+  "own_cpu_s": 265.969,
+  "foreign_on_run_cpu_s": 0.031,
+  "top_foreign": [
+   [
+    "exim4",
+    0.24
+   ],
+   [
+    "containerd",
+    0.1
+   ],
+   [
+    "landscape-clien",
+    0.06
+   ],
+   [
+    "fail2ban-server",
+    0.05
+   ],
+   [
+    "dbus-daemon",
+    0.04
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 5,
+ "attempts": [
+  {
+   "started_at": "2026-12-18T02:34:21+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

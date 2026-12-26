@@ -1,0 +1,167 @@
+{
+ "config": "2-dict-fast+file+lazy-sequential",
+ "experiment": "exp1",
+ "unit": "rq3-order5",
+ "kind": "rq3",
+ "started_at": "2026-12-25T05:03:06+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.476,
+   "cpu": 0.07200000000000001,
+   "stderr": ""
+  },
+  {
+   "step": "input2",
+   "input": 2,
+   "args": [
+    "105",
+    "0.002"
+   ],
+   "exit": 0,
+   "reported": 47.599786987062544,
+   "wall": 48.164,
+   "cpu": 47.735,
+   "output_as_no_cache": true,
+   "cache_bytes": 179914771,
+   "stdout": "46.771635000011884\n0.6036066539818421\nTOTAL EXECUTION TIME: 47.599786987062544\n",
+   "stderr": ""
+  },
+  {
+   "step": "input5",
+   "input": 5,
+   "args": [
+    "105",
+    "0.00008"
+   ],
+   "exit": 0,
+   "reported": 70.76662837597542,
+   "wall": 71.428,
+   "cpu": 70.919,
+   "output_as_no_cache": true,
+   "cache_bytes": 439733835,
+   "stdout": "68.58789004210848\n1.8463670780183747\nTOTAL EXECUTION TIME: 70.76662837597542\n",
+   "stderr": ""
+  },
+  {
+   "step": "input4",
+   "input": 4,
+   "args": [
+    "105",
+    "0.0003"
+   ],
+   "exit": 0,
+   "reported": 3.1596759340027347,
+   "wall": 3.641,
+   "cpu": 3.311,
+   "output_as_no_cache": true,
+   "cache_bytes": 439910675,
+   "stdout": "1.7108341049170122\n1.4465483790263534\nTOTAL EXECUTION TIME: 3.1596759340027347\n",
+   "stderr": ""
+  },
+  {
+   "step": "input1",
+   "input": 1,
+   "args": [
+    "105",
+    "0.006"
+   ],
+   "exit": 0,
+   "reported": 0.7169351559132338,
+   "wall": 1.185,
+   "cpu": 0.852,
+   "output_as_no_cache": true,
+   "cache_bytes": 440087515,
+   "stdout": "0.4862879100255668\n0.22832388000097126\nTOTAL EXECUTION TIME: 0.7169351559132338\n",
+   "stderr": ""
+  },
+  {
+   "step": "input3",
+   "input": 3,
+   "args": [
+    "105",
+    "0.0006"
+   ],
+   "exit": 0,
+   "reported": 2.44313900207635,
+   "wall": 2.913,
+   "cpu": 2.591,
+   "output_as_no_cache": true,
+   "cache_bytes": 440264355,
+   "stdout": "1.4213047879748046\n1.019492733059451\nTOTAL EXECUTION TIME: 2.44313900207635\n",
+   "stderr": ""
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.003,
+   "2": 0.002,
+   "3": 0.002,
+   "4": 0.001,
+   "5": 0.981,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.001,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700872
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.002,
+  "run_cpu_busy_s": 125.51,
+  "own_cpu_s": 125.48,
+  "foreign_on_run_cpu_s": 0.03,
+  "top_foreign": [
+   [
+    "containerd",
+    0.05
+   ],
+   [
+    "landscape-clien",
+    0.03
+   ],
+   [
+    "landscape-broke",
+    0.02
+   ],
+   [
+    "landscape-monit",
+    0.02
+   ],
+   [
+    "dbus-daemon",
+    0.02
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 10,
+ "attempts": [
+  {
+   "started_at": "2026-12-25T05:03:06+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

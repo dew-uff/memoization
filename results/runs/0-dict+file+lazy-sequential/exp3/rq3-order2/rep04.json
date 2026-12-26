@@ -1,0 +1,162 @@
+{
+ "config": "0-dict+file+lazy-sequential",
+ "experiment": "exp3",
+ "unit": "rq3-order2",
+ "kind": "rq3",
+ "started_at": "2026-12-15T10:08:28+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 10.142,
+   "cpu": 9.719,
+   "stderr": "In file included from /usr/local/lib/python3.13/site-packages/numpy/_core/include/numpy/ndarraytypes.h:1913,\n                 from /usr/local/lib/python3.13/site-packages/numpy/_core/include/numpy/ndarrayobject.h:12,\n                 from /usr/local/lib/python3.13/site-packages/numpy/_core/include/numpy/arrayobject.h:5,\n                 from generic.c:1275:\n/usr/local/lib/python3.13/site-packages/numpy/_core/include/numpy/npy_1_7_deprecated_api.h:17:2: warning: #warning \"Using deprecated NumPy API, disable it with \" \"#define NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION\" [-Wcpp]\n   17 | #warning \"Using deprecated NumPy API, disable it with \" \\\n      |  ^~~~~~~\ngeneric.c: In function \u2018__pyx_f_5dnacc_7generic_7Generic__calculate\u2019:\ngeneric.c:22023:31: warning: comparison of integer expressions of different signedness: \u2018unsigned int\u2019 and \u2018int\u2019 [-Wsign-compare]\n22023 |     __pyx_t_7 = (__pyx_v_step < __pyx_v_max_steps);\n      |                               ^\ngeneric.c:22088:148: warning: comparison of integer expressions of different signedness: \u2018unsigned int\u2019 and \u2018__pyx_t_5numpy_int32_t\u2019 {aka \u2018int\u2019} [-Wsign-compare]\n22088 |       for (__pyx_t_15 = (*((__pyx_t_5numpy_int32_t *) ( /* dim=0 */ (__pyx_v_indptr.data + __pyx_t_11 * __pyx_v_indptr.strides[0]) ))); __pyx_t_15 < __pyx_t_14; __pyx_t_15+=1) {\n      |                                                                                                                                                    ^\n"
+  },
+  {
+   "step": "input5",
+   "input": 5,
+   "args": [
+    "0.0157"
+   ],
+   "exit": 0,
+   "reported": 181.4767620699713,
+   "wall": 182.265,
+   "cpu": 181.719,
+   "output_as_no_cache": true,
+   "cache_bytes": 20718,
+   "stdout": "TOTAL EXECUTION TIME: 181.4767620699713\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input4",
+   "input": 4,
+   "args": [
+    "0.02"
+   ],
+   "exit": 0,
+   "reported": 143.56211652501952,
+   "wall": 144.325,
+   "cpu": 143.919,
+   "output_as_no_cache": true,
+   "cache_bytes": 20718,
+   "stdout": "TOTAL EXECUTION TIME: 143.56211652501952\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input3",
+   "input": 3,
+   "args": [
+    "0.026"
+   ],
+   "exit": 0,
+   "reported": 108.80871430004481,
+   "wall": 109.559,
+   "cpu": 109.209,
+   "output_as_no_cache": true,
+   "cache_bytes": 20718,
+   "stdout": "TOTAL EXECUTION TIME: 108.80871430004481\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input2",
+   "input": 2,
+   "args": [
+    "0.039"
+   ],
+   "exit": 0,
+   "reported": 75.09515661897603,
+   "wall": 75.85,
+   "cpu": 75.504,
+   "output_as_no_cache": true,
+   "cache_bytes": 20718,
+   "stdout": "TOTAL EXECUTION TIME: 75.09515661897603\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input1",
+   "input": 1,
+   "args": [
+    "0.08"
+   ],
+   "exit": 0,
+   "reported": 37.559227852965705,
+   "wall": 38.287,
+   "cpu": 37.97,
+   "output_as_no_cache": true,
+   "cache_bytes": 20718,
+   "stdout": "TOTAL EXECUTION TIME: 37.559227852965705\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.001,
+   "2": 0.002,
+   "3": 0.014,
+   "4": 0.001,
+   "5": 0.996,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.001,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700007
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.008,
+  "run_cpu_busy_s": 558.09,
+  "own_cpu_s": 558.04,
+  "foreign_on_run_cpu_s": 0.05,
+  "top_foreign": [
+   [
+    "landscape-packa",
+    3.25
+   ],
+   [
+    "containerd",
+    0.2
+   ],
+   [
+    "landscape-clien",
+    0.13
+   ],
+   [
+    "landscape-monit",
+    0.11
+   ],
+   [
+    "dbus-daemon",
+    0.11
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 4,
+ "attempts": [
+  {
+   "started_at": "2026-12-15T10:08:28+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

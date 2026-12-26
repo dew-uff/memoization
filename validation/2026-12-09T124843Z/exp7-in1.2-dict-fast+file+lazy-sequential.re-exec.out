@@ -1,0 +1,22 @@
+Bin-accretion...
+190  initial bins.
+Reassign bad bins...
+185  good bins.
+Modified Lloyd algorithm...
+Iter:    1  Diff: 0.6401
+Iter:    2  Diff: 0
+1  iterations.
+Unbinned pixels: 86/317
+Fractional S/N scatter (per cent): 8.19
+Elapsed time accretion: 0.04 seconds
+Elapsed time optimization: 0.01 seconds
+(1040, 150)
+----------------------- Profiler -----------------------
+Number of calls to @deterministic: 2
+Number of cache hits: 2
+Percentage of cache hits (%): 100.0
+Number of function calls too fast to memoize: 0
+Percentage of function calls too fast to memoize (%): 0.0
+Size of nem cache entries (MB): 4.76837158203125e-06
+--------------------------------------------------------
+TOTAL EXECUTION TIME: 9.03459350002231

@@ -1,0 +1,151 @@
+{
+ "phase": "memarch",
+ "choices": {
+  "mem_arch": null,
+  "storage": null
+ },
+ "configs": [
+  "no-cache",
+  "0-dict+file+lazy-sequential",
+  "2-dict-fast+file+lazy-sequential",
+  "memcached-wb+file+lazy-sequential"
+ ],
+ "experiments": [
+  "exp1",
+  "exp2",
+  "exp3",
+  "exp4",
+  "exp5",
+  "exp6",
+  "exp7",
+  "exp8",
+  "exp9"
+ ],
+ "repetitions": 10,
+ "rest_s": 600,
+ "retries": 2,
+ "rq3_orders": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   4,
+   3,
+   2,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   4,
+   3,
+   0
+  ],
+  [
+   0,
+   3,
+   2,
+   1,
+   4
+  ],
+  [
+   1,
+   4,
+   3,
+   0,
+   2
+  ]
+ ],
+ "options": {
+  "no-cache": null,
+  "0-dict+file+lazy-sequential": [
+   "-H",
+   "museair",
+   "-mt",
+   "0.01",
+   "-s",
+   "file",
+   "--mem-arch",
+   "0-dict",
+   "--retrieval-strategy",
+   "lazy",
+   "--retrieval-exec-mode",
+   "sequential"
+  ],
+  "2-dict-fast+file+lazy-sequential": [
+   "-H",
+   "museair",
+   "-mt",
+   "0.01",
+   "-s",
+   "file",
+   "--mem-arch",
+   "2-dict-fast",
+   "--retrieval-strategy",
+   "lazy",
+   "--retrieval-exec-mode",
+   "sequential"
+  ],
+  "memcached-wb+file+lazy-sequential": [
+   "-H",
+   "museair",
+   "-mt",
+   "0.01",
+   "-s",
+   "file",
+   "--mem-arch",
+   "memcached-wb",
+   "--retrieval-strategy",
+   "lazy",
+   "--retrieval-exec-mode",
+   "sequential"
+  ]
+ },
+ "image": {
+  "image": "memoization-experiments:py3.13",
+  "image_id": "sha256:a3ed3b0c84eada3584af53a7baede4758898fe5b98f32b58763761eeda5e40ee",
+  "tool": "speedupy 2.0.0rc3"
+ },
+ "servers": {
+  "memcached": "memcached:1.6.46@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff"
+ },
+ "repository": {
+  "commit": "f2a2c0b8517abb526aad4649966bba62b7d19ec2",
+  "dirty": true
+ },
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz",
+  "cpu_count": 11,
+  "kernel": "7.0.0-48-generic",
+  "governor": "performance",
+  "no_turbo": "1",
+  "smt": "1",
+  "sibling_of_run_cpu": "5",
+  "mem_total_kb": 32794944,
+  "cpus": {
+   "run": "5",
+   "harness_docker_servers": "0-4,6-10"
+  },
+  "env": {
+   "PYTHONHASHSEED": "0",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "BLIS_NUM_THREADS": "1",
+   "NUMBA_NUM_THREADS": "1",
+   "POCL_MAX_PTHREAD_COUNT": "1",
+   "MPLBACKEND": "Agg"
+  }
+ },
+ "started_at": "2026-12-17T12:49:12+00:00",
+ "argv": [
+  "memarch"
+ ]
+}

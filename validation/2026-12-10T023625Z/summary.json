@@ -1,0 +1,2227 @@
+{
+ "meta": {
+  "image": "memoization-experiments:py3.13",
+  "image_id": "sha256:a3ed3b0c84eada3584af53a7baede4758898fe5b98f32b58763761eeda5e40ee",
+  "tool": "speedupy 2.0.0rc3",
+  "servers": {
+   "memcached": "memcached:1.6.46@sha256:bb8bea16b4cd536df6d0953ee213ab00efcc9a054b3119992a7f57ba13aa91ff"
+  },
+  "commit": "90f644886ae4ebaa6c3166e34751cc5f22a54946",
+  "dirty": true,
+  "configs": [
+   "no-cache",
+   "0-dict+file+lazy-sequential",
+   "2-dict-fast+file+lazy-sequential",
+   "memcached-wb+file+lazy-sequential"
+  ],
+  "started": "2026-12-10T02:36:25+00:00",
+  "finished": "2026-12-10T03:39:18+00:00"
+ },
+ "records": [
+  {
+   "experiment": "exp1",
+   "input": 1,
+   "args": [
+    "105",
+    "0.006"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 26.4
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 25.5,
+       "profile": {
+        "calls": 1078,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 1077
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 1077
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 26.8,
+       "profile": {
+        "calls": 1078,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 1077
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 1077
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 28.6,
+       "profile": {
+        "calls": 1078,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 1077
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.6,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 1077
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp1",
+   "input": 2,
+   "args": [
+    "105",
+    "0.002"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 50.1
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 49.9,
+       "profile": {
+        "calls": 2036,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2035
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.6,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2035
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 49.7,
+       "profile": {
+        "calls": 2036,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2035
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2035
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 49.9,
+       "profile": {
+        "calls": 2036,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2035
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2035
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp1",
+   "input": 3,
+   "args": [
+    "105",
+    "0.0006"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 75.0
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 75.3,
+       "profile": {
+        "calls": 3132,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 3131
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.6,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 3131
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 77.2,
+       "profile": {
+        "calls": 3132,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 3131
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 3131
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 79.4,
+       "profile": {
+        "calls": 3132,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 3131
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 3131
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp1",
+   "input": 4,
+   "args": [
+    "105",
+    "0.0003"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 95.4
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 91.9,
+       "profile": {
+        "calls": 3765,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 3764
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 3764
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 92.4,
+       "profile": {
+        "calls": 3765,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 3764
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 3764
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.6
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 94.1,
+       "profile": {
+        "calls": 3765,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 3764
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 3764
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp1",
+   "input": 5,
+   "args": [
+    "105",
+    "0.00008"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 125.4
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 117.0,
+       "profile": {
+        "calls": 4972,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 4971
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 4971
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 125.0,
+       "profile": {
+        "calls": 4972,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 4971
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.5,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 4971
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 121.1,
+       "profile": {
+        "calls": 4972,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 4971
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 0.6,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 4971
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp2",
+   "input": 1,
+   "args": [
+    "input11.txt"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 31.7
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.9
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 34.8,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 5.3,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.9
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 36.0,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 5.4,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.9
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 35.1,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 5.2,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp2",
+   "input": 2,
+   "args": [
+    "input12.txt"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 62.0
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 1.0
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 71.9,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 10.3,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.6
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 70.9,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 10.3,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 69.9,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 10.6,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp2",
+   "input": 3,
+   "args": [
+    "input13.txt"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 83.1
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.8
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 91.8,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 13.8,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.8
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 93.4,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 13.2,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.6
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 91.3,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 13.3,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp2",
+   "input": 4,
+   "args": [
+    "input14.txt"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 104.4
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.9
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 115.7,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 16.7,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 1.0
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 120.3,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 16.9,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 1.0
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 118.9,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 16.6,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp2",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 137.8
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 158.0,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 22.1,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.9
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 158.4,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 22.3,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.9
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 155.1,
+       "profile": {
+        "calls": 3,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 2
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 21.8,
+       "profile": {
+        "calls": 2,
+        "hits": 2,
+        "too_fast": 0
+       },
+       "cache_files": 2
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": true
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp3",
+   "input": 1,
+   "args": [
+    "0.08"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 41.1
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 11.3
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 38.9,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 39.6,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 11.3
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 39.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 39.7,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 40.8,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 42.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp3",
+   "input": 2,
+   "args": [
+    "0.039"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 76.7
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 79.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 81.0,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 11.0
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 82.5,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 80.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.8
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 81.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 77.3,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp3",
+   "input": 3,
+   "args": [
+    "0.026"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 114.5
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 11.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 117.6,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 114.6,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.9
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 117.6,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 112.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 119.6,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 118.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp3",
+   "input": 4,
+   "args": [
+    "0.02"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 149.0
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 156.5,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 155.8,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 158.7,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 154.0,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 157.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 163.7,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp3",
+   "input": 5,
+   "args": [
+    "0.0157"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 193.9
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.8
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 195.1,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 186.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 10.6
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 203.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 218.6,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 12.7
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 225.9,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 183.9,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp4",
+   "input": 1,
+   "args": [
+    "6000000"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 38.0
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 41.3,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 39.3,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 37.0,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 40.6,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 38.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 39.9,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp4",
+   "input": 2,
+   "args": [
+    "11000000"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 68.7
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 67.3,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 75.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 84.0,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 89.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 63.9,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 83.3,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp4",
+   "input": 3,
+   "args": [
+    "17000000"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 114.6
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 110.9,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 122.1,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 131.6,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 100.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 120.0,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 110.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp4",
+   "input": 4,
+   "args": [
+    "19000000"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 124.3
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 137.7,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 131.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 148.8,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 119.4,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 128.8,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 124.0,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "experiment": "exp4",
+   "input": 5,
+   "args": [
+    "29000000"
+   ],
+   "no_cache": {
+    "exit": 0,
+    "seconds": 189.4
+   },
+   "configs": [
+    {
+     "config": "0-dict+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 208.0,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 198.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "2-dict-fast+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.4
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 210.8,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 199.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    },
+    {
+     "config": "memcached-wb+file+lazy-sequential",
+     "steps": {
+      "setup": {
+       "exit": 0,
+       "seconds": 0.5
+      },
+      "cold": {
+       "exit": 0,
+       "seconds": 183.3,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      },
+      "re-exec": {
+       "exit": 0,
+       "seconds": 174.2,
+       "profile": {
+        "calls": 1,
+        "hits": 0,
+        "too_fast": 1
+       },
+       "cache_files": 0
+      }
+     },
+     "problems": [],
+     "warnings": [],
+     "memoized": false
+    }
+   ],
+   "problems": []
+  }
+ ]
+}
