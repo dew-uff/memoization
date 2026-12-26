@@ -172,8 +172,15 @@ Descriptive statistics against no-cache (time_reduction):
 ==============================================================================
 Suggested choice (the hierarchy agreed for the evaluation; the choice is the authors')
 ==============================================================================
-RQ3, among NDS, 2OHT, MCWB:
-  significant wins minus losses: NDS +1, 2OHT +1, MCWB -2 -> NDS, 2OHT
-  smallest effect in its favour against the others: NDS +0.277, 2OHT -0.277 -> NDS (at least small against every other)
+Significant wins minus losses:
+  RQ3: NDS +1, 2OHT +1, MCWB -2 -> NDS, 2OHT
+  RQ2: NDS +0, 2OHT +0 -> no separation
+  RQ1: NDS +0, 2OHT +0 -> no separation
+Effect size (the smallest in its favour against the others):
+  RQ3: not used, those left do not all differ significantly -> no separation
+  RQ2: not used, those left do not all differ significantly -> no separation
+  RQ1: not used, those left do not all differ significantly -> no separation
+Average rank:
+  RQ3: NDS 1.956, 2OHT 2.244 -> NDS
 
 -> NDS (0-dict+file+lazy-sequential)

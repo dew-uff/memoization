@@ -27,10 +27,11 @@ positive when the row approach was faster in most executions, significant
 ones marked with *.
 
 Choice. Last, the choice the agreed hierarchy suggests among the approaches
-with the cache (no-cache excluded): significant differences first, then effect
-size, then average rank, then the median time; RQ3 decides, and RQ1 and RQ2,
-in that order, break a tie. It is a suggestion, printed with its reasoning:
-the choice is the authors'.
+with the cache (no-cache excluded). Three criteria, in this order: the
+significant differences; the effect size, only where the approaches that remain
+all differ significantly from each other; the average rank. Each criterion looks
+at RQ3, then RQ2, then RQ1, before the next one. It is a suggestion, printed
+with its reasoning: the choice is the authors'.
 """
 
 import argparse
@@ -176,7 +177,6 @@ def analyse(rq, tests, mode):
         }  # fmt: skip
     out["desc"] = desc
     out["mode"] = mode
-    out["median_time"] = {x: float(np.median(t[x])) for x in names}
     return out
 
 
@@ -255,55 +255,48 @@ def print_rq(rq, res, lab):
 
 
 def choose(results_by_rq, candidates, lab):
-    """The approach the hierarchy suggests, and the reasoning, line by line."""
-    why = []
-    tied = list(candidates)
-    for rq in ("RQ3", "RQ1", "RQ2"):
-        res = results_by_rq[rq]
-        if len(tied) == 1:
-            break
-        why.append(f"{rq}, among {', '.join(lab[c] for c in tied)}:")
-        # 1. significant differences: wins minus losses against the other candidates
-        score = {}
-        for c in tied:
-            s = 0
-            for o in tied:
-                if o != c and significant(res, c, o)[1]:
-                    s += 1 if faster(res, o, c) > 0 else -1
-            score[c] = s
+    """The approach the hierarchy suggests, and the reasoning, line by line.
+
+    Each criterion goes through RQ3, RQ2 and RQ1 before the next criterion, always
+    among the approaches still tied, until one is left."""
+
+    def by_significance(res, tied):
+        """Most significant wins minus losses against the others."""
+        score = {c: sum((1 if faster(res, o, c) > 0 else -1) for o in tied if o != c and significant(res, c, o)[1])
+                 for c in tied}  # fmt: skip
         best = max(score.values())
-        kept = [c for c in tied if score[c] == best]
-        why.append("  significant wins minus losses: " + ", ".join(f"{lab[c]} {score[c]:+d}" for c in tied)
-                   + (f" -> {', '.join(lab[c] for c in kept)}" if len(kept) < len(tied) else " (no separation)"))
-        tied = kept
-        if len(tied) == 1:
-            break
-        # 2. effect size: an approach whose effect against every other is at least small and in its favour
+        return [c for c in tied if score[c] == best], ", ".join(f"{lab[c]} {score[c]:+d}" for c in tied)
+
+    def by_effect(res, tied):
+        """Only if those left all differ significantly from each other in this RQ: the one
+        whose effect against every other is at least small and in its favour."""
+        if not all(significant(res, x, y)[1] for x, y in combinations(tied, 2)):
+            return tied, "not used, those left do not all differ significantly"
         favour = {c: min(faster(res, o, c) for o in tied if o != c) for c in tied}
-        winners = [c for c in tied if favour[c] >= 0.1]
-        why.append("  smallest effect in its favour against the others: "
-                   + ", ".join(f"{lab[c]} {favour[c]:+.3f}" for c in tied)
-                   + (f" -> {lab[winners[0]]} (at least small against every other)" if winners else
-                      " (none at least small against every other: no separation)"))  # fmt: skip
-        if winners:
-            tied = winners[:1]
-            break
-        # 3. average rank
+        kept = [c for c in tied if favour[c] >= 0.1] or tied
+        return kept, ", ".join(f"{lab[c]} {favour[c]:+.3f}" for c in tied)
+
+    def by_rank(res, tied):
+        """Lowest average rank."""
         ranks = {c: round(res["avg_rank"][c], 3) for c in tied}
         best = min(ranks.values())
-        kept = [c for c in tied if ranks[c] == best]
-        why.append("  average rank: " + ", ".join(f"{lab[c]} {ranks[c]:.3f}" for c in tied)
-                   + f" -> {', '.join(lab[c] for c in kept)}")
-        tied = kept
+        return [c for c in tied if ranks[c] == best], ", ".join(f"{lab[c]} {ranks[c]:.3f}" for c in tied)
+
+    why = []
+    tied = list(candidates)
+    for title, criterion in (("Significant wins minus losses", by_significance),
+                             ("Effect size (the smallest in its favour against the others)", by_effect),
+                             ("Average rank", by_rank)):  # fmt: skip
         if len(tied) == 1:
             break
-        # 4. descriptive: the median time
-        med = {c: res["median_time"][c] for c in tied}
-        best = min(med.values())
-        kept = [c for c in tied if med[c] == best]
-        why.append("  median time (s): " + ", ".join(f"{lab[c]} {med[c]:.2f}" for c in tied)
-                   + f" -> {', '.join(lab[c] for c in kept)}")
-        tied = kept
+        why.append(f"{title}:")
+        for rq in ("RQ3", "RQ2", "RQ1"):
+            kept, shown = criterion(results_by_rq[rq], tied)
+            why.append(f"  {rq}: {shown} -> "
+                       + (", ".join(lab[c] for c in kept) if len(kept) < len(tied) else "no separation"))  # fmt: skip
+            tied = kept
+            if len(tied) == 1:
+                break
     return tied, why
 
 

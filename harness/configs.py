@@ -10,8 +10,8 @@ phases, each run with the approach the earlier phases chose:
      architecture and the storage phases 1 and 2 chose.
 
 The choice between phases is the authors': the statistical analysis of the
-article (Friedman, Wilcoxon with Holm, rank-biserial), the average rank and the
-descriptive statistics. It is passed to the harness explicitly (--mem-arch,
+article (Friedman, Wilcoxon with Holm, rank-biserial) and the average rank, by
+the rule in REPRODUCING.md. It is passed to the harness explicitly (--mem-arch,
 --storage) and recorded with the results.
 
 A configuration is identified by its options (config_id), so each distinct one

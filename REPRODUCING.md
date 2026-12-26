@@ -132,11 +132,16 @@ architectures are one per family: no data structure, one dictionary approach
 Every storage of the first run stays. The retrieval strategies run sequentially
 only: loading the cache in a thread showed no gain in the first run.
 
-**The choice between phases** is the authors', written before the runs: first
+**The choice between phases** is the authors'. Three criteria, in this order:
 the statistically significant differences (Wilcoxon signed-rank with Holm's
-correction, after Friedman), then the effect size (rank-biserial), then the
-average rank, then the descriptive statistics; RQ3 decides, and RQ1 and RQ2
-break ties.
+correction, after Friedman); the effect size (rank-biserial), only where the
+approaches that remain all differ significantly from each other; the average
+rank. Each criterion looks at RQ3, then RQ2, then RQ1, always among the
+approaches that remain, before the next criterion is used.
+This rule was revised after the runs of phase 1 and before those of phase
+2. The one written before the runs used the effect size whether or not the
+difference was significant, then the average rank, then the descriptive
+statistics, all in RQ3 first, with RQ1 and then RQ2 to break ties; both choose `0-dict` in phase 1.
 
 **Units.** For each experiment, from a pristine copy each:
 
@@ -234,8 +239,7 @@ correction over all pairs, rank-biserial effect sizes (as the article's
 tables: positive when the row approach was faster in most executions), the
 average rank (ties ranked min) and the descriptive statistics against
 no-cache, with their LaTeX rows. Last, the approach the agreed hierarchy
-suggests (significant differences, then effect size, then average rank, then
-the median time; RQ3 decides, RQ1 and RQ2 break ties), with its reasoning.
+suggests (see "The choice between phases" in Step 3), with its reasoning.
 The report goes to `results/reports/analysis-<phase>.txt`; while a campaign
 runs, every e-mail carries it, provisional until the phase ends.
 
