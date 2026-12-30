@@ -24,7 +24,7 @@ pristine copy of its folder: the sources of the experiments are never changed.
 | `harness/report.py` | The processed results of a phase, as far as it has run |
 | `harness/notify.py` | E-mails the report after each repetition and at a failure (address in the git-ignored `harness/notify.local`) |
 | `harness/campaign.sh` | Runs a phase unattended (validation first, optionally), with the e-mails of `heartbeat.py` |
-| `harness/heartbeat.py` | E-mails the report and every record so far every 3 h, at the end, and after a reboot |
+| `harness/heartbeat.py` | E-mails the report and the raw data not committed yet every 3 h, at the end, and after a reboot |
 | `analysis/analyze.py` | The statistical analysis of a phase, as the article does it, and the choice it suggests |
 | `harness/reservation.py` | Keeps the machine's reservation (`lock`) ahead of a running campaign |
 | `validation/<UTC time>/` | The records of each validation: logs, `summary.md`, `summary.json`, `pip-freeze.txt` |
@@ -188,9 +188,11 @@ statistics, all in RQ3 first, with RQ1 and then RQ2 to break ties; both choose `
 
 **Running unattended.** `harness/campaign.sh` runs a phase (optionally after
 its validation) so that it survives the end of the SSH session, and
-`harness/heartbeat.py` e-mails the report and a `.tar.gz` of every record so
-far every 3 hours, at the end, and after a reboot that interrupted it (power
-cuts): a missing message means the machine stopped. While the campaign runs,
+`harness/heartbeat.py` e-mails the report and a `.tar.gz` of the raw data not
+committed yet every 3 hours, at the end, and after a reboot that interrupted it
+(power cuts): a missing message means the machine stopped or the message was
+refused (the next one then says so). Commit and push the results now and then,
+to keep that attachment small. While the campaign runs,
 `harness/heartbeat.py` also keeps the reservation 2 to 3 days ahead
 (`harness/reservation.py`, `sudo lock extend`), so a campaign longer than the
 14 days of a reservation goes on uninterrupted; with `STOP_LOCK_AT_END=1`, a

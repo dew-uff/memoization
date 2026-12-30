@@ -9,12 +9,16 @@ usage (harness/campaign.sh starts it; the run.py arguments follow --):
 Each message has the report of harness/report.py, the statistical analysis of
 analysis/analyze.py (provisional while the phase runs), the state of the machine
 (uptime, `lock status`, `lock tune status`), the end of the campaign log, and
-attached: the per-experiment CSV and a .tar.gz of every record so far
-(results/runs, results/phases, results/expected, results/reports, the campaign
-log and the summaries of the validations), so that the analysis can start from
-any message and nothing recorded is lost if the machine fails. A missing
-message means that the machine or the campaign stopped: power cuts are
-frequent where the evaluation runs.
+attached: the per-experiment CSV and a .tar.gz of the raw data that is not in
+the repository's HEAD yet (results/runs, results/phases, validation), so that,
+with the commits pushed, nothing recorded is lost if the machine fails. Commit
+and push now and then: it keeps that attachment small. The .tar.gz of every
+record so far stays in results/campaign (the last three): Gmail refused the
+messages that carried it. sendmail accepts a message before the recipient's
+server does, so each message first looks for the previous one among the bounces
+in the local mailbox; if it came back, this one says so and goes without the
+.tar.gz. A missing message means that the machine or the campaign stopped, or
+that the message was refused: power cuts are frequent where the evaluation runs.
 
 results/campaign/running holds the campaign that is running (its PID, log and
 arguments); campaign.sh removes it at the end. If it is still there at boot,
@@ -28,7 +32,9 @@ refuses (someone else reserved the machine or is using it), it tries again every
 
 import argparse
 import datetime
+import email.utils
 import json
+import mailbox
 import os
 import shlex
 import socket
@@ -47,6 +53,8 @@ import reservation  # noqa: E402
 
 RESULTS = common.REPO / "results"
 STATE = RESULTS / "campaign" / "running"
+LAST_MAIL = RESULTS / "campaign" / "last-mail"  # when the last message was sent (ISO 8601)
+RAW_DATA = ("results/runs", "results/phases", "validation")
 
 
 def now():
@@ -88,6 +96,47 @@ def bundle(log):
     return out
 
 
+def uncommitted():
+    """The raw-data files that are not in HEAD, or differ from it (relative to the repository)."""
+    def git(*args):
+        out = subprocess.run(["git", "-C", str(common.REPO), *args, "--", *RAW_DATA], check=True, capture_output=True,
+                             timeout=120, env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"}).stdout  # fmt: skip
+        return {os.fsdecode(f) for f in out.split(b"\0") if f}
+
+    files = git("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", "HEAD")
+    files |= git("ls-files", "--others", "--exclude-standard", "-z")
+    return sorted(f for f in files if not f.endswith(".part"))  # .part: a record still being written
+
+
+def bundle_uncommitted(files):
+    """A .tar.gz of these files, for the e-mail."""
+    out = RESULTS / "campaign" / f"uncommitted-{socket.gethostname()}-{datetime.datetime.now():%Y%m%d-%H%M}.tar.gz"
+    with tarfile.open(out, "w:gz") as tar:
+        for name in files:
+            tar.add(common.REPO / name, arcname=name)
+    for old in sorted((RESULTS / "campaign").glob("uncommitted-*.tar.gz"))[:-3]:  # keep the last three
+        old.unlink()
+    return out
+
+
+def bounced():
+    """The error of the evaluation's messages returned since the last one was sent, or None."""
+    if not LAST_MAIL.exists():
+        return None
+    since = datetime.datetime.fromisoformat(LAST_MAIL.read_text().strip())
+    box = Path("/var/mail") / Path.home().owner()
+    if not box.exists():
+        return None
+    for m in reversed(list(mailbox.mbox(box, create=False))):
+        if not m["X-Failed-Recipients"] or email.utils.parsedate_to_datetime(m["Date"]) < since:
+            continue
+        text = m.as_bytes().decode(errors="replace")
+        if f"[memoization evaluation, {socket.gethostname()}]" in " ".join(text.split()):
+            error = [l.strip() for l in text.splitlines() if l.strip()[:1] == "5" and l.strip()[:3].isdigit()]
+            return f"{m['Date']}: " + (" ".join(error) or "no SMTP error in the bounce")
+    return None
+
+
 def send(subject, argv, log, intro):
     a = phase_args(argv)
     cids = configs.phase_configs(a.phase, a.mem_arch, a.storage)
@@ -108,9 +157,29 @@ def send(subject, argv, log, intro):
     except Exception as exc:  # noqa: BLE001
         message += f"\n(the statistical analysis failed: {exc!r})\n"
     try:
-        attachments.insert(0, bundle(log))
+        message += f"\nEvery record so far, on the machine only (not attached): {bundle(log)}\n"
     except Exception as exc:  # noqa: BLE001
         message += f"\n(the results bundle failed: {exc!r})\n"
+    try:
+        error = bounced()
+    except Exception as exc:  # noqa: BLE001
+        error = None
+        message += f"\n(could not look for bounces: {exc!r})\n"
+    try:
+        files = uncommitted()
+        message += f"\nRaw-data files not committed yet: {len(files)}.\n"
+        if files:
+            path = bundle_uncommitted(files)
+            if error is None:
+                attachments.insert(0, path)
+                message += f"They are attached ({path.name}); commit and push them to keep the attachment small.\n"
+            else:
+                message += f"They are NOT attached (the previous message was returned), only on the machine: {path}\n"
+    except Exception as exc:  # noqa: BLE001
+        message += f"\n(the bundle of the uncommitted files failed: {exc!r})\n"
+    if error is not None:
+        message = f"WARNING: a previous message was returned by the mail server. {error}\n\n{message}"
+    LAST_MAIL.write_text(now() + "\n")
     notify.send_report(RESULTS, a.phase, cids, a.repetitions, subject, message, attachments)
 
 
