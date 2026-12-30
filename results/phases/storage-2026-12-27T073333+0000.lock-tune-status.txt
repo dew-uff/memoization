@@ -1,0 +1,134 @@
+# repetition 1, 2026-12-27T07:43:33+00:00, `lock status` and `lock tune status`
+Reserva ativa em phoenix: João Pedro Lopez (joaopedrolopez) está medindo tempo até 29/12/2026 20:00 (hora de Brasília).
+Logins por ssh só para: leomurta joaopedrolopez. Em caso de urgência, fale com João Pedro Lopez.
+Faltam 2 d 15 h.
+Preparo (tune) aplicado em 2026-12-26 20:36:33 -0300: CPUs de medição 5 (desligadas: 11); resto do sistema em 0-4,6-10.
+Rode com: taskset -c "$(lock tune cpus)" <programa>   (conferir: lock tune status)
+# lock tune: preparo aplicado e estado anterior; apagado pelo restore (em /run: some no reboot)
+versao=1
+maquina=phoenix
+cpu_modelo=Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz
+kernel=7.0.0-48-generic
+aplicado_em=2026-12-26 20:36:33 -0300
+aplicado_por=joaopedrolopez
+dono=joaopedrolopez
+dono_uid=1006
+opcoes=--cores 1 --sibling off --confine on --turbo off --governor performance --timers stop --swap off --mem none
+cpus_medicao=5
+cpus_desligadas=11
+cpus_resto=0-4,6-10
+max_perf_pct=100
+governor_antes=0:powersave 1:powersave 2:powersave 3:powersave 4:powersave 5:powersave 6:powersave 7:powersave 8:powersave 9:powersave 10:powersave 11:powersave
+epp_antes=0:balance_performance 1:balance_performance 2:balance_performance 3:balance_performance 4:balance_performance 5:balance_performance 6:balance_performance 7:balance_performance 8:balance_performance 9:balance_performance 10:balance_performance 11:balance_performance
+freq_antes=0:800000-4700000 1:800000-4700000 2:800000-4700000 3:800000-4700000 4:800000-4700000 5:800000-4700000 6:800000-4700000 7:800000-4700000 8:800000-4700000 9:800000-4700000 10:800000-4700000 11:800000-4700000
+timers_mantidos=lock-stop.timer lock-warn.timer lock-stop-retry-*.timer sysstat-collect.timer
+timer_parado=anacron.timer
+timer_parado=apt-daily-upgrade.timer
+timer_parado=apt-daily.timer
+timer_parado=dpkg-db-backup.timer
+timer_parado=e2scrub_all.timer
+timer_parado=exim4-base.timer
+timer_parado=fstrim.timer
+timer_parado=fwupd-refresh.timer
+timer_parado=logrotate.timer
+timer_parado=man-db.timer
+timer_parado=motd-news.timer
+timer_parado=sysstat-rotate.timer
+timer_parado=sysstat-summary.timer
+timer_parado=systemd-tmpfiles-clean.timer
+timer_parado=ua-timer.timer
+timer_parado=update-notifier-download.timer
+timer_parado=update-notifier-motd.timer
+servico_parado=unattended-upgrades.service
+turbo_controle=/sys/devices/system/cpu/intel_pstate/no_turbo
+turbo_antes=0
+turbo=1
+governor=performance
+dropin_criado=/run/systemd/system/user-.slice.d/40-lock-tune.conf
+dropin_criado=/run/systemd/system/user-1006.slice.d/40-lock-tune.conf
+confinar=init.scope||0
+confinar=system.slice||0
+confinar=user-1032.slice||0
+confinado=init.scope system.slice user-1032.slice
+desligada=11
+workqueue_antes=fff
+workqueue=7df
+memoria_antes=MemoryMax=infinity MemorySwapMax=infinity
+memoria_arquivos_antes=MemoryMax:0 MemorySwapMax:0
+dropin_criado=/run/systemd/system/user-1006.slice.d/41-lock-tune-mem.conf
+memoria=MemorySwapMax=0
+passo=completo
+# conferido em 2026-12-27 04:43:33 -0300: ok
+leitura_em=2026-12-27 04:43:33 -0300
+freq_mhz=5:800
+temp_pacote_c=40
+throttle_pacote=0
+throttle_nucleo=5:0
+
+# repetition 2, 2026-12-28T23:54:25+00:00, `lock status` and `lock tune status`
+Reserva ativa em phoenix: João Pedro Lopez (joaopedrolopez) está medindo tempo até 31/12/2026 20:00 (hora de Brasília).
+Logins por ssh só para: leomurta joaopedrolopez. Em caso de urgência, fale com João Pedro Lopez.
+Faltam 2 d 23 h.
+Preparo (tune) aplicado em 2026-12-26 20:36:33 -0300: CPUs de medição 5 (desligadas: 11); resto do sistema em 0-4,6-10.
+Rode com: taskset -c "$(lock tune cpus)" <programa>   (conferir: lock tune status)
+# lock tune: preparo aplicado e estado anterior; apagado pelo restore (em /run: some no reboot)
+versao=1
+maquina=phoenix
+cpu_modelo=Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz
+kernel=7.0.0-48-generic
+aplicado_em=2026-12-26 20:36:33 -0300
+aplicado_por=joaopedrolopez
+dono=joaopedrolopez
+dono_uid=1006
+opcoes=--cores 1 --sibling off --confine on --turbo off --governor performance --timers stop --swap off --mem none
+cpus_medicao=5
+cpus_desligadas=11
+cpus_resto=0-4,6-10
+max_perf_pct=100
+governor_antes=0:powersave 1:powersave 2:powersave 3:powersave 4:powersave 5:powersave 6:powersave 7:powersave 8:powersave 9:powersave 10:powersave 11:powersave
+epp_antes=0:balance_performance 1:balance_performance 2:balance_performance 3:balance_performance 4:balance_performance 5:balance_performance 6:balance_performance 7:balance_performance 8:balance_performance 9:balance_performance 10:balance_performance 11:balance_performance
+freq_antes=0:800000-4700000 1:800000-4700000 2:800000-4700000 3:800000-4700000 4:800000-4700000 5:800000-4700000 6:800000-4700000 7:800000-4700000 8:800000-4700000 9:800000-4700000 10:800000-4700000 11:800000-4700000
+timers_mantidos=lock-stop.timer lock-warn.timer lock-stop-retry-*.timer sysstat-collect.timer
+timer_parado=anacron.timer
+timer_parado=apt-daily-upgrade.timer
+timer_parado=apt-daily.timer
+timer_parado=dpkg-db-backup.timer
+timer_parado=e2scrub_all.timer
+timer_parado=exim4-base.timer
+timer_parado=fstrim.timer
+timer_parado=fwupd-refresh.timer
+timer_parado=logrotate.timer
+timer_parado=man-db.timer
+timer_parado=motd-news.timer
+timer_parado=sysstat-rotate.timer
+timer_parado=sysstat-summary.timer
+timer_parado=systemd-tmpfiles-clean.timer
+timer_parado=ua-timer.timer
+timer_parado=update-notifier-download.timer
+timer_parado=update-notifier-motd.timer
+servico_parado=unattended-upgrades.service
+turbo_controle=/sys/devices/system/cpu/intel_pstate/no_turbo
+turbo_antes=0
+turbo=1
+governor=performance
+dropin_criado=/run/systemd/system/user-.slice.d/40-lock-tune.conf
+dropin_criado=/run/systemd/system/user-1006.slice.d/40-lock-tune.conf
+confinar=init.scope||0
+confinar=system.slice||0
+confinar=user-1032.slice||0
+confinado=init.scope system.slice user-1032.slice
+desligada=11
+workqueue_antes=fff
+workqueue=7df
+memoria_antes=MemoryMax=infinity MemorySwapMax=infinity
+memoria_arquivos_antes=MemoryMax:0 MemorySwapMax:0
+dropin_criado=/run/systemd/system/user-1006.slice.d/41-lock-tune-mem.conf
+memoria=MemorySwapMax=0
+passo=completo
+# conferido em 2026-12-28 20:54:26 -0300: ok
+leitura_em=2026-12-28 20:54:26 -0300
+freq_mhz=5:3700
+temp_pacote_c=39
+throttle_pacote=0
+throttle_nucleo=5:0
+

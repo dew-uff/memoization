@@ -1,0 +1,162 @@
+{
+ "config": "0-dict+redis+lazy-sequential",
+ "experiment": "exp4",
+ "unit": "rq3-order2",
+ "kind": "rq3",
+ "started_at": "2026-12-27T18:10:03+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.595,
+   "cpu": 0.179,
+   "stderr": ""
+  },
+  {
+   "step": "input5",
+   "input": 5,
+   "args": [
+    "29000000"
+   ],
+   "exit": 0,
+   "reported": 175.48267931793816,
+   "wall": 175.954,
+   "cpu": 175.616,
+   "output_as_no_cache": true,
+   "cache_bytes": 20649,
+   "stdout": "TOTAL EXECUTION TIME: 175.48267931793816\n175.4826916080201\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input4",
+   "input": 4,
+   "args": [
+    "19000000"
+   ],
+   "exit": 0,
+   "reported": 113.34441426000558,
+   "wall": 113.823,
+   "cpu": 113.482,
+   "output_as_no_cache": true,
+   "cache_bytes": 20649,
+   "stdout": "TOTAL EXECUTION TIME: 113.34441426000558\n113.34442646999378\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input3",
+   "input": 3,
+   "args": [
+    "17000000"
+   ],
+   "exit": 0,
+   "reported": 101.87951140105724,
+   "wall": 102.343,
+   "cpu": 102.01799999999999,
+   "output_as_no_cache": true,
+   "cache_bytes": 20649,
+   "stdout": "TOTAL EXECUTION TIME: 101.87951140105724\n101.87952364399098\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input2",
+   "input": 2,
+   "args": [
+    "11000000"
+   ],
+   "exit": 0,
+   "reported": 71.04849785706028,
+   "wall": 71.528,
+   "cpu": 71.187,
+   "output_as_no_cache": true,
+   "cache_bytes": 20649,
+   "stdout": "TOTAL EXECUTION TIME: 71.04849785706028\n71.04850967600942\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "input1",
+   "input": 1,
+   "args": [
+    "6000000"
+   ],
+   "exit": 0,
+   "reported": 36.698695936007425,
+   "wall": 37.23,
+   "cpu": 36.839999999999996,
+   "output_as_no_cache": true,
+   "cache_bytes": 20649,
+   "stdout": "TOTAL EXECUTION TIME: 36.698695936007425\n36.69870861596428\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.002,
+   "1": 0.001,
+   "2": 0.001,
+   "3": 0.0,
+   "4": 0.001,
+   "5": 0.996,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.004,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700007
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.009,
+  "run_cpu_busy_s": 499.38,
+  "own_cpu_s": 499.322,
+  "foreign_on_run_cpu_s": 0.058,
+  "top_foreign": [
+   [
+    "mongod",
+    2.53
+   ],
+   [
+    "mysqld",
+    0.88
+   ],
+   [
+    "redis-server",
+    0.37
+   ],
+   [
+    "containerd",
+    0.17
+   ],
+   [
+    "landscape-clien",
+    0.11
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 1,
+ "attempts": [
+  {
+   "started_at": "2026-12-27T18:10:03+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

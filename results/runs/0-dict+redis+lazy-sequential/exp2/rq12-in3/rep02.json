@@ -1,0 +1,117 @@
+{
+ "config": "0-dict+redis+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in3",
+ "kind": "rq12",
+ "started_at": "2026-12-29T02:11:36+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.995,
+   "cpu": 0.183,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 3,
+   "args": [
+    "input13.txt"
+   ],
+   "exit": 0,
+   "reported": 88.31169627106283,
+   "wall": 88.762,
+   "cpu": 88.45100000000001,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "44.152773997047916\n44.06911602593027\n\nTOTAL EXECUTION TIME: 88.31169627106283\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 3,
+   "args": [
+    "input13.txt"
+   ],
+   "exit": 0,
+   "reported": 12.628135934006423,
+   "wall": 13.107,
+   "cpu": 12.77,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "6.276260907994583\n6.2621620069257915\n\nTOTAL EXECUTION TIME: 12.628135934006423\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.005,
+   "1": 0.001,
+   "2": 0.001,
+   "3": 0.003,
+   "4": 0.001,
+   "5": 0.986,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.001,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700005
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.01,
+  "run_cpu_busy_s": 101.41,
+  "own_cpu_s": 101.404,
+  "foreign_on_run_cpu_s": 0.006,
+  "top_foreign": [
+   [
+    "mongod",
+    0.57
+   ],
+   [
+    "mysqld",
+    0.2
+   ],
+   [
+    "redis-server",
+    0.09
+   ],
+   [
+    "containerd",
+    0.04
+   ],
+   [
+    "landscape-clien",
+    0.02
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 2,
+ "attempts": [
+  {
+   "started_at": "2026-12-29T02:11:36+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

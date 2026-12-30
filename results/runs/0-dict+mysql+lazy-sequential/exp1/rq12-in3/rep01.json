@@ -1,0 +1,119 @@
+{
+ "config": "0-dict+mysql+lazy-sequential",
+ "experiment": "exp1",
+ "unit": "rq12-in3",
+ "kind": "rq12",
+ "started_at": "2026-12-27T08:47:34+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.708,
+   "cpu": 0.251,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 3,
+   "args": [
+    "105",
+    "0.0006"
+   ],
+   "exit": 0,
+   "reported": 120.1314475099789,
+   "wall": 120.602,
+   "cpu": 76.938,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "119.1784366259817\n0.7977534040110186\nTOTAL EXECUTION TIME: 120.1314475099789\n",
+   "stderr": ""
+  },
+  {
+   "step": "re-exec",
+   "input": 3,
+   "args": [
+    "105",
+    "0.0006"
+   ],
+   "exit": 0,
+   "reported": 0.15585862600710243,
+   "wall": 0.653,
+   "cpu": 0.29400000000000004,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "0.0014547889586538076\n0.0005567229818552732\nTOTAL EXECUTION TIME: 0.15585862600710243\n",
+   "stderr": ""
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.002,
+   "1": 0.002,
+   "2": 0.001,
+   "3": 0.002,
+   "4": 0.002,
+   "5": 0.638,
+   "6": 0.01,
+   "7": 0.044,
+   "8": 0.02,
+   "9": 0.002,
+   "10": 0.01
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700895
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.092,
+  "run_cpu_busy_s": 77.79,
+  "own_cpu_s": 77.483,
+  "foreign_on_run_cpu_s": 0.307,
+  "top_foreign": [
+   [
+    "mysqld",
+    10.15
+   ],
+   [
+    "mongod",
+    0.68
+   ],
+   [
+    "redis-server",
+    0.12
+   ],
+   [
+    "containerd",
+    0.05
+   ],
+   [
+    "landscape-clien",
+    0.03
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 1,
+ "attempts": [
+  {
+   "started_at": "2026-12-27T08:47:34+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

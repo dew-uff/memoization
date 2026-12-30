@@ -1,0 +1,117 @@
+{
+ "config": "0-dict+mongo-gridfs+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in5",
+ "kind": "rq12",
+ "started_at": "2026-12-27T10:53:57+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 1.461,
+   "cpu": 0.183,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "exit": 0,
+   "reported": 149.1172607030021,
+   "wall": 150.047,
+   "cpu": 149.173,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "75.4011110609863\n73.62179234204814\n\nTOTAL EXECUTION TIME: 149.1172607030021\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 5,
+   "args": [
+    "input15.txt"
+   ],
+   "exit": 0,
+   "reported": 21.15302501595579,
+   "wall": 22.003,
+   "cpu": 21.295,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "10.535963661037385\n10.52301687200088\n\nTOTAL EXECUTION TIME: 21.15302501595579\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.001,
+   "2": 0.001,
+   "3": 0.001,
+   "4": 0.001,
+   "5": 0.984,
+   "6": 0.001,
+   "7": 0.002,
+   "8": 0.004,
+   "9": 0.001,
+   "10": 0.002
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700007
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.01,
+  "run_cpu_busy_s": 170.68,
+  "own_cpu_s": 170.651,
+  "foreign_on_run_cpu_s": 0.029,
+  "top_foreign": [
+   [
+    "mongod",
+    0.97
+   ],
+   [
+    "mysqld",
+    0.32
+   ],
+   [
+    "redis-server",
+    0.15
+   ],
+   [
+    "landscape-broke",
+    0.06
+   ],
+   [
+    "landscape-monit",
+    0.06
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 1,
+ "attempts": [
+  {
+   "started_at": "2026-12-27T10:53:57+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

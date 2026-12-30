@@ -1,0 +1,117 @@
+{
+ "config": "0-dict+redis+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in4",
+ "kind": "rq12",
+ "started_at": "2026-12-27T10:04:17+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.989,
+   "cpu": 0.183,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 4,
+   "args": [
+    "input14.txt"
+   ],
+   "exit": 0,
+   "reported": 112.17907122708857,
+   "wall": 112.647,
+   "cpu": 112.315,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "56.01309206103906\n56.07584304793272\n\nTOTAL EXECUTION TIME: 112.17907122708857\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 4,
+   "args": [
+    "input14.txt"
+   ],
+   "exit": 0,
+   "reported": 15.86509850609582,
+   "wall": 16.326,
+   "cpu": 16.006999999999998,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "7.897581784054637\n7.877963950973935\n\nTOTAL EXECUTION TIME: 15.86509850609582\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.003,
+   "2": 0.001,
+   "3": 0.003,
+   "4": 0.001,
+   "5": 0.989,
+   "6": 0.001,
+   "7": 0.0,
+   "8": 0.002,
+   "9": 0.001,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700006
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.01,
+  "run_cpu_busy_s": 128.52,
+  "own_cpu_s": 128.505,
+  "foreign_on_run_cpu_s": 0.015,
+  "top_foreign": [
+   [
+    "mongod",
+    0.69
+   ],
+   [
+    "mysqld",
+    0.24
+   ],
+   [
+    "redis-server",
+    0.12
+   ],
+   [
+    "containerd",
+    0.04
+   ],
+   [
+    "dbus-daemon",
+    0.03
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 1,
+ "attempts": [
+  {
+   "started_at": "2026-12-27T10:04:17+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

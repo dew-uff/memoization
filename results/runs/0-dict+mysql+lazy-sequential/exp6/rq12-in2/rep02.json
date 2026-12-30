@@ -1,0 +1,119 @@
+{
+ "config": "0-dict+mysql+lazy-sequential",
+ "experiment": "exp6",
+ "unit": "rq12-in2",
+ "kind": "rq12",
+ "started_at": "2026-12-29T18:51:03+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.698,
+   "cpu": 0.236,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 2,
+   "args": [
+    "600",
+    "1000000"
+   ],
+   "exit": 0,
+   "reported": 62.13468738598749,
+   "wall": 62.792,
+   "cpu": 61.925,
+   "output_as_no_cache": true,
+   "cache_bytes": 20640,
+   "stdout": "61.992119875969365\nTOTAL EXECUTION TIME: 62.13468738598749\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 2,
+   "args": [
+    "600",
+    "1000000"
+   ],
+   "exit": 0,
+   "reported": 0.17145631019957364,
+   "wall": 0.836,
+   "cpu": 0.507,
+   "output_as_no_cache": true,
+   "cache_bytes": 20640,
+   "stdout": "0.02959479601122439\nTOTAL EXECUTION TIME: 0.17145631019957364\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.001,
+   "2": 0.002,
+   "3": 0.001,
+   "4": 0.002,
+   "5": 0.975,
+   "6": 0.001,
+   "7": 0.005,
+   "8": 0.001,
+   "9": 0.006,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700006
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.009,
+  "run_cpu_busy_s": 62.69,
+  "own_cpu_s": 62.668,
+  "foreign_on_run_cpu_s": 0.022,
+  "top_foreign": [
+   [
+    "mongod",
+    0.31
+   ],
+   [
+    "mysqld",
+    0.12
+   ],
+   [
+    "redis-server",
+    0.05
+   ],
+   [
+    "containerd",
+    0.02
+   ],
+   [
+    "landscape-clien",
+    0.02
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 2,
+ "attempts": [
+  {
+   "started_at": "2026-12-29T18:51:03+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

@@ -1,0 +1,167 @@
+{
+ "config": "0-dict+mysql+lazy-sequential",
+ "experiment": "exp6",
+ "unit": "rq3-order1",
+ "kind": "rq3",
+ "started_at": "2026-12-29T18:58:19+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.676,
+   "cpu": 0.236,
+   "stderr": ""
+  },
+  {
+   "step": "input1",
+   "input": 1,
+   "args": [
+    "600",
+    "499976"
+   ],
+   "exit": 0,
+   "reported": 31.337534710997716,
+   "wall": 31.996,
+   "cpu": 31.291,
+   "output_as_no_cache": true,
+   "cache_bytes": 20640,
+   "stdout": "31.195940488949418\nTOTAL EXECUTION TIME: 31.337534710997716\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  },
+  {
+   "step": "input2",
+   "input": 2,
+   "args": [
+    "600",
+    "1000000"
+   ],
+   "exit": 0,
+   "reported": 61.20737382909283,
+   "wall": 61.905,
+   "cpu": 61.253,
+   "output_as_no_cache": true,
+   "cache_bytes": 20640,
+   "stdout": "61.066144356969744\nTOTAL EXECUTION TIME: 61.20737382909283\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  },
+  {
+   "step": "input3",
+   "input": 3,
+   "args": [
+    "600",
+    "1420000"
+   ],
+   "exit": 0,
+   "reported": 87.03303152415901,
+   "wall": 87.69,
+   "cpu": 86.932,
+   "output_as_no_cache": true,
+   "cache_bytes": 20640,
+   "stdout": "86.89165837108158\nTOTAL EXECUTION TIME: 87.03303152415901\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  },
+  {
+   "step": "input4",
+   "input": 4,
+   "args": [
+    "600",
+    "1999901"
+   ],
+   "exit": 0,
+   "reported": 125.61991222389042,
+   "wall": 126.289,
+   "cpu": 125.399,
+   "output_as_no_cache": true,
+   "cache_bytes": 20640,
+   "stdout": "125.47884518583305\nTOTAL EXECUTION TIME: 125.61991222389042\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  },
+  {
+   "step": "input5",
+   "input": 5,
+   "args": [
+    "600",
+    "2499851"
+   ],
+   "exit": 0,
+   "reported": 148.24363292078488,
+   "wall": 148.98,
+   "cpu": 147.894,
+   "output_as_no_cache": true,
+   "cache_bytes": 20640,
+   "stdout": "148.10195739613846\nTOTAL EXECUTION TIME: 148.24363292078488\n",
+   "stderr": "/app/eq_solver_speedupy_param.py:22: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n  F_list[i] = F_solution\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.001,
+   "2": 0.002,
+   "3": 0.001,
+   "4": 0.001,
+   "5": 0.99,
+   "6": 0.002,
+   "7": 0.003,
+   "8": 0.0,
+   "9": 0.004,
+   "10": 0.001
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700008
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.012,
+  "run_cpu_busy_s": 453.06,
+  "own_cpu_s": 453.005,
+  "foreign_on_run_cpu_s": 0.055,
+  "top_foreign": [
+   [
+    "mongod",
+    2.31
+   ],
+   [
+    "mysqld",
+    1.95
+   ],
+   [
+    "redis-server",
+    0.36
+   ],
+   [
+    "containerd",
+    0.16
+   ],
+   [
+    "landscape-clien",
+    0.1
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 2,
+ "attempts": [
+  {
+   "started_at": "2026-12-29T18:58:19+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

@@ -1,0 +1,185 @@
+{
+ "phase": "storage",
+ "choices": {
+  "mem_arch": "0-dict",
+  "storage": null
+ },
+ "configs": [
+  "no-cache",
+  "0-dict+file+lazy-sequential",
+  "0-dict+sqlite+lazy-sequential",
+  "0-dict+redis+lazy-sequential",
+  "0-dict+mongo-gridfs+lazy-sequential",
+  "0-dict+mysql+lazy-sequential"
+ ],
+ "experiments": [
+  "exp1",
+  "exp2",
+  "exp3",
+  "exp4",
+  "exp5",
+  "exp6",
+  "exp7",
+  "exp8",
+  "exp9"
+ ],
+ "repetitions": 10,
+ "rest_s": 600,
+ "retries": 2,
+ "rq3_orders": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   4,
+   3,
+   2,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   4,
+   3,
+   0
+  ],
+  [
+   0,
+   3,
+   2,
+   1,
+   4
+  ],
+  [
+   1,
+   4,
+   3,
+   0,
+   2
+  ]
+ ],
+ "options": {
+  "no-cache": null,
+  "0-dict+file+lazy-sequential": [
+   "-H",
+   "museair",
+   "-mt",
+   "0.01",
+   "-s",
+   "file",
+   "--mem-arch",
+   "0-dict",
+   "--retrieval-strategy",
+   "lazy",
+   "--retrieval-exec-mode",
+   "sequential"
+  ],
+  "0-dict+sqlite+lazy-sequential": [
+   "-H",
+   "museair",
+   "-mt",
+   "0.01",
+   "-s",
+   "sqlite",
+   "--mem-arch",
+   "0-dict",
+   "--retrieval-strategy",
+   "lazy",
+   "--retrieval-exec-mode",
+   "sequential"
+  ],
+  "0-dict+redis+lazy-sequential": [
+   "-H",
+   "museair",
+   "-mt",
+   "0.01",
+   "-s",
+   "redis",
+   "--mem-arch",
+   "0-dict",
+   "--retrieval-strategy",
+   "lazy",
+   "--retrieval-exec-mode",
+   "sequential"
+  ],
+  "0-dict+mongo-gridfs+lazy-sequential": [
+   "-H",
+   "museair",
+   "-mt",
+   "0.01",
+   "-s",
+   "mongo-gridfs",
+   "--mem-arch",
+   "0-dict",
+   "--retrieval-strategy",
+   "lazy",
+   "--retrieval-exec-mode",
+   "sequential"
+  ],
+  "0-dict+mysql+lazy-sequential": [
+   "-H",
+   "museair",
+   "-mt",
+   "0.01",
+   "-s",
+   "mysql",
+   "--mem-arch",
+   "0-dict",
+   "--retrieval-strategy",
+   "lazy",
+   "--retrieval-exec-mode",
+   "sequential"
+  ]
+ },
+ "image": {
+  "image": "memoization-experiments:py3.13",
+  "image_id": "sha256:a3ed3b0c84eada3584af53a7baede4758898fe5b98f32b58763761eeda5e40ee",
+  "tool": "speedupy 2.0.0rc3"
+ },
+ "servers": {
+  "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+  "mongo": "mongo:9.0.8@sha256:f3ab7aaf2a3e69494655e418eb450569a0bb6a1a913c3dc624245a0000bfaf4b",
+  "mysql": "mysql:26.10.0@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e"
+ },
+ "repository": {
+  "commit": "5c8fdf3ba542a1a3ba2624789bd55872589f6124",
+  "dirty": true
+ },
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz",
+  "cpu_count": 11,
+  "kernel": "7.0.0-48-generic",
+  "governor": "performance",
+  "no_turbo": "1",
+  "smt": "1",
+  "sibling_of_run_cpu": "5",
+  "mem_total_kb": 32794944,
+  "cpus": {
+   "run": "5",
+   "harness_docker_servers": "0-4,6-10"
+  },
+  "env": {
+   "PYTHONHASHSEED": "0",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "BLIS_NUM_THREADS": "1",
+   "NUMBA_NUM_THREADS": "1",
+   "POCL_MAX_PTHREAD_COUNT": "1",
+   "MPLBACKEND": "Agg"
+  }
+ },
+ "started_at": "2026-12-27T07:33:33+00:00",
+ "argv": [
+  "storage",
+  "--mem-arch",
+  "0-dict"
+ ]
+}

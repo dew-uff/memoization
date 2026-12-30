@@ -1,0 +1,119 @@
+{
+ "config": "0-dict+redis+lazy-sequential",
+ "experiment": "exp1",
+ "unit": "rq12-in1",
+ "kind": "rq12",
+ "started_at": "2026-12-27T08:11:23+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.741,
+   "cpu": 0.193,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 1,
+   "args": [
+    "105",
+    "0.006"
+   ],
+   "exit": 0,
+   "reported": 24.792701851925813,
+   "wall": 25.278,
+   "cpu": 24.787,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "24.54543970199302\n0.15557430498301983\nTOTAL EXECUTION TIME: 24.792701851925813\n",
+   "stderr": ""
+  },
+  {
+   "step": "re-exec",
+   "input": 1,
+   "args": [
+    "105",
+    "0.006"
+   ],
+   "exit": 0,
+   "reported": 0.09230875200591981,
+   "wall": 0.559,
+   "cpu": 0.23600000000000002,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "0.0007889439584687352\n0.0003199279308319092\nTOTAL EXECUTION TIME: 0.09230875200591981\n",
+   "stderr": ""
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.002,
+   "1": 0.003,
+   "2": 0.001,
+   "3": 0.003,
+   "4": 0.003,
+   "5": 0.949,
+   "6": 0.002,
+   "7": 0.002,
+   "8": 0.006,
+   "9": 0.008,
+   "10": 0.004
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700007
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.014,
+  "run_cpu_busy_s": 25.23,
+  "own_cpu_s": 25.216,
+  "foreign_on_run_cpu_s": 0.014,
+  "top_foreign": [
+   [
+    "redis-server",
+    0.15
+   ],
+   [
+    "mongod",
+    0.14
+   ],
+   [
+    "mysqld",
+    0.05
+   ],
+   [
+    "containerd",
+    0.02
+   ],
+   [
+    "systemd-resolve",
+    0.01
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 1,
+ "attempts": [
+  {
+   "started_at": "2026-12-27T08:11:23+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

@@ -1,0 +1,167 @@
+{
+ "config": "0-dict+redis+lazy-sequential",
+ "experiment": "exp1",
+ "unit": "rq3-order3",
+ "kind": "rq3",
+ "started_at": "2026-12-27T08:21:40+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.59,
+   "cpu": 0.19399999999999998,
+   "stderr": ""
+  },
+  {
+   "step": "input2",
+   "input": 2,
+   "args": [
+    "105",
+    "0.002"
+   ],
+   "exit": 0,
+   "reported": 47.13372290099505,
+   "wall": 47.596,
+   "cpu": 46.992,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "46.68072096793912\n0.36166352592408657\nTOTAL EXECUTION TIME: 47.13372290099505\n",
+   "stderr": ""
+  },
+  {
+   "step": "input3",
+   "input": 3,
+   "args": [
+    "105",
+    "0.0006"
+   ],
+   "exit": 0,
+   "reported": 27.168396858032793,
+   "wall": 27.696,
+   "cpu": 27.034,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "26.33860221807845\n0.7387118990300223\nTOTAL EXECUTION TIME: 27.168396858032793\n",
+   "stderr": ""
+  },
+  {
+   "step": "input5",
+   "input": 5,
+   "args": [
+    "105",
+    "0.00008"
+   ],
+   "exit": 0,
+   "reported": 45.886469551944174,
+   "wall": 46.354,
+   "cpu": 45.585,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "44.52007404703181\n1.2749587730504572\nTOTAL EXECUTION TIME: 45.886469551944174\n",
+   "stderr": ""
+  },
+  {
+   "step": "input4",
+   "input": 4,
+   "args": [
+    "105",
+    "0.0003"
+   ],
+   "exit": 0,
+   "reported": 3.0876477119745687,
+   "wall": 3.552,
+   "cpu": 3.0090000000000003,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "2.1371142260031775\n0.859165066969581\nTOTAL EXECUTION TIME: 3.0876477119745687\n",
+   "stderr": ""
+  },
+  {
+   "step": "input1",
+   "input": 1,
+   "args": [
+    "105",
+    "0.006"
+   ],
+   "exit": 0,
+   "reported": 0.865022897021845,
+   "wall": 1.331,
+   "cpu": 0.9450000000000001,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "0.6151035570073873\n0.1585517569910735\nTOTAL EXECUTION TIME: 0.865022897021845\n",
+   "stderr": ""
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.005,
+   "2": 0.001,
+   "3": 0.018,
+   "4": 0.006,
+   "5": 0.973,
+   "6": 0.004,
+   "7": 0.002,
+   "8": 0.003,
+   "9": 0.004,
+   "10": 0.002
+  },
+  "freq_khz": {
+   "min": 3699992,
+   "median": 3700000,
+   "max": 3701833
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.019,
+  "run_cpu_busy_s": 123.63,
+  "own_cpu_s": 123.759,
+  "foreign_on_run_cpu_s": -0.129,
+  "top_foreign": [
+   [
+    "redis-server",
+    1.27
+   ],
+   [
+    "mongod",
+    0.66
+   ],
+   [
+    "mysqld",
+    0.21
+   ],
+   [
+    "containerd",
+    0.05
+   ],
+   [
+    "landscape-monit",
+    0.03
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 1,
+ "attempts": [
+  {
+   "started_at": "2026-12-27T08:21:40+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

@@ -1,0 +1,119 @@
+{
+ "config": "0-dict+mongo-gridfs+lazy-sequential",
+ "experiment": "exp1",
+ "unit": "rq12-in5",
+ "kind": "rq12",
+ "started_at": "2026-12-27T08:32:10+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.999,
+   "cpu": 0.19299999999999998,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 5,
+   "args": [
+    "105",
+    "0.00008"
+   ],
+   "exit": 0,
+   "reported": 117.93172406603117,
+   "wall": 118.719,
+   "cpu": 115.68,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "116.76788931293413\n1.0692906379699707\nTOTAL EXECUTION TIME: 117.93172406603117\n",
+   "stderr": ""
+  },
+  {
+   "step": "re-exec",
+   "input": 5,
+   "args": [
+    "105",
+    "0.00008"
+   ],
+   "exit": 0,
+   "reported": 0.0966898089973256,
+   "wall": 1.074,
+   "cpu": 0.243,
+   "output_as_no_cache": true,
+   "cache_bytes": 20765,
+   "stdout": "0.0010978520149365067\n0.000514112995006144\nTOTAL EXECUTION TIME: 0.0966898089973256\n",
+   "stderr": ""
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.001,
+   "1": 0.003,
+   "2": 0.001,
+   "3": 0.001,
+   "4": 0.004,
+   "5": 0.965,
+   "6": 0.004,
+   "7": 0.007,
+   "8": 0.004,
+   "9": 0.005,
+   "10": 0.002
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700035
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.032,
+  "run_cpu_busy_s": 116.6,
+  "own_cpu_s": 116.116,
+  "foreign_on_run_cpu_s": 0.484,
+  "top_foreign": [
+   [
+    "mongod",
+    3.36
+   ],
+   [
+    "mysqld",
+    0.21
+   ],
+   [
+    "redis-server",
+    0.11
+   ],
+   [
+    "containerd",
+    0.04
+   ],
+   [
+    "fail2ban-server",
+    0.03
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 1,
+ "attempts": [
+  {
+   "started_at": "2026-12-27T08:32:10+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

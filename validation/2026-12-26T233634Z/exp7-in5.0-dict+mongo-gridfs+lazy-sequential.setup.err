@@ -1,0 +1,2 @@
+/app/notebooks/simulate_mock_datacube.py:180: RuntimeWarning: divide by zero encountered in log10
+  axes[2].matshow(np.log10(point_source_light), origin="lower", vmin=-1, vmax=2)

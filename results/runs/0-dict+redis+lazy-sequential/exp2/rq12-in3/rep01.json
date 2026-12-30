@@ -1,0 +1,117 @@
+{
+ "config": "0-dict+redis+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in3",
+ "kind": "rq12",
+ "started_at": "2026-12-27T10:02:29+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 1.01,
+   "cpu": 0.184,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 3,
+   "args": [
+    "input13.txt"
+   ],
+   "exit": 0,
+   "reported": 88.58678794198204,
+   "wall": 89.063,
+   "cpu": 88.725,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "44.37162799900398\n44.12574880896136\n\nTOTAL EXECUTION TIME: 88.58678794198204\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 3,
+   "args": [
+    "input13.txt"
+   ],
+   "exit": 0,
+   "reported": 12.540242100018077,
+   "wall": 13.002,
+   "cpu": 12.684,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "6.230106753995642\n6.220506710000336\n\nTOTAL EXECUTION TIME: 12.540242100018077\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.003,
+   "1": 0.002,
+   "2": 0.002,
+   "3": 0.002,
+   "4": 0.001,
+   "5": 0.986,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.001,
+   "10": 0.002
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700278
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.01,
+  "run_cpu_busy_s": 101.62,
+  "own_cpu_s": 101.593,
+  "foreign_on_run_cpu_s": 0.027,
+  "top_foreign": [
+   [
+    "mongod",
+    0.55
+   ],
+   [
+    "mysqld",
+    0.2
+   ],
+   [
+    "redis-server",
+    0.08
+   ],
+   [
+    "containerd",
+    0.05
+   ],
+   [
+    "dbus-daemon",
+    0.02
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 1,
+ "attempts": [
+  {
+   "started_at": "2026-12-27T10:02:29+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

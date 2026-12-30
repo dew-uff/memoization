@@ -1,0 +1,117 @@
+{
+ "config": "0-dict+redis+lazy-sequential",
+ "experiment": "exp9",
+ "unit": "rq12-in3",
+ "kind": "rq12",
+ "started_at": "2026-12-30T08:15:35+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.568,
+   "cpu": 0.182,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 3,
+   "args": [
+    "backbone or name CB or name CG"
+   ],
+   "exit": 0,
+   "reported": 287.1236822688952,
+   "wall": 289.32,
+   "cpu": 288.835,
+   "output_as_no_cache": true,
+   "cache_bytes": 20823,
+   "stdout": "98 102 10\n       0.0    39083.9  2637386.8   262498.0 \n   39083.9        0.0  2553309.3   294309.2 \n 2637386.8  2553309.3        0.0 17534147.6 \n  262498.0   294309.2 17534147.6        0.0 \n(3522,)\nTOTAL EXECUTION TIME: 287.1236822688952\n",
+   "stderr": "/usr/local/lib/python3.13/site-packages/MDAnalysis/analysis/encore/__init__.py:45: DeprecationWarning: Deprecation in version 2.8.0\nMDAnalysis.analysis.encore is deprecated in favour of the MDAKit mdaencore (https://www.mdanalysis.org/mdaencore/) and will be removed in MDAnalysis version 3.0.0.\n  warnings.warn(wmsg, category=DeprecationWarning)\nSpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n/usr/local/lib/python3.13/site-packages/MDAnalysis/coordinates/DCD.py:176: DeprecationWarning: DCDReader currently makes independent timesteps by copying self.ts while other readers update self.ts inplace. This behavior will be changed in 3.0 to be the same as other readers. Read more at https://github.com/MDAnalysis/mdanalysis/issues/3889 to learn if this change in behavior might affect you.\n  warnings.warn(\n/usr/local/lib/python3.13/site-packages/MDAnalysis/coordinates/memory.py:558: DeprecationWarning: asel argument to timeseries will be renamed to'atomgroup' in 3.0, see #3911\n  warnings.warn(\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 3,
+   "args": [
+    "backbone or name CB or name CG"
+   ],
+   "exit": 0,
+   "reported": 3.0910524390637875,
+   "wall": 5.293,
+   "cpu": 4.92,
+   "output_as_no_cache": true,
+   "cache_bytes": 20823,
+   "stdout": "98 102 10\n       0.0    39083.9  2637386.8   262498.0 \n   39083.9        0.0  2553309.3   294309.2 \n 2637386.8  2553309.3        0.0 17534147.6 \n  262498.0   294309.2 17534147.6        0.0 \n(3522,)\nTOTAL EXECUTION TIME: 3.0910524390637875\n",
+   "stderr": "/usr/local/lib/python3.13/site-packages/MDAnalysis/analysis/encore/__init__.py:45: DeprecationWarning: Deprecation in version 2.8.0\nMDAnalysis.analysis.encore is deprecated in favour of the MDAKit mdaencore (https://www.mdanalysis.org/mdaencore/) and will be removed in MDAnalysis version 3.0.0.\n  warnings.warn(wmsg, category=DeprecationWarning)\nSpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n/usr/local/lib/python3.13/site-packages/MDAnalysis/coordinates/DCD.py:176: DeprecationWarning: DCDReader currently makes independent timesteps by copying self.ts while other readers update self.ts inplace. This behavior will be changed in 3.0 to be the same as other readers. Read more at https://github.com/MDAnalysis/mdanalysis/issues/3889 to learn if this change in behavior might affect you.\n  warnings.warn(\n/usr/local/lib/python3.13/site-packages/MDAnalysis/coordinates/memory.py:558: DeprecationWarning: asel argument to timeseries will be renamed to'atomgroup' in 3.0, see #3911\n  warnings.warn(\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.0,
+   "1": 0.001,
+   "2": 0.006,
+   "3": 0.0,
+   "4": 0.001,
+   "5": 0.996,
+   "6": 0.001,
+   "7": 0.001,
+   "8": 0.001,
+   "9": 0.001,
+   "10": 0.002
+  },
+  "freq_khz": {
+   "min": 3699993,
+   "median": 3700000,
+   "max": 3701442
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.014,
+  "run_cpu_busy_s": 293.98,
+  "own_cpu_s": 293.937,
+  "foreign_on_run_cpu_s": 0.043,
+  "top_foreign": [
+   [
+    "mongod",
+    1.88
+   ],
+   [
+    "mysqld",
+    0.88
+   ],
+   [
+    "redis-server",
+    0.6
+   ],
+   [
+    "containerd",
+    0.14
+   ],
+   [
+    "fail2ban-server",
+    0.1
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 2,
+ "attempts": [
+  {
+   "started_at": "2026-12-30T08:15:35+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}

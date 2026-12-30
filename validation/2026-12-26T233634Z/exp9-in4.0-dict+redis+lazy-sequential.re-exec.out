@@ -1,0 +1,15 @@
+98 102 10
+       0.0    49959.4  2500188.7 8429546019.3 
+   49959.4        0.0  3750517.5 8179604158.4 
+ 2500188.7  3750517.5        0.0 -57094458559.2 
+8429546019.3 8179604158.4 -57094458559.2        0.0 
+(3837,)
+----------------------- Profiler -----------------------
+Number of calls to @deterministic: 1
+Number of cache hits: 1
+Percentage of cache hits (%): 100.0
+Number of function calls too fast to memoize: 0
+Percentage of function calls too fast to memoize (%): 0.0
+Size of nem cache entries (MB): 0.0
+--------------------------------------------------------
+TOTAL EXECUTION TIME: 3.3620208400534466

@@ -1,0 +1,117 @@
+{
+ "config": "0-dict+sqlite+lazy-sequential",
+ "experiment": "exp2",
+ "unit": "rq12-in2",
+ "kind": "rq12",
+ "started_at": "2026-12-29T01:22:50+00:00",
+ "steps": [
+  {
+   "step": "setup",
+   "exit": 0,
+   "wall": 0.877,
+   "cpu": 0.062,
+   "stderr": ""
+  },
+  {
+   "step": "cold",
+   "input": 2,
+   "args": [
+    "input12.txt"
+   ],
+   "exit": 0,
+   "reported": 67.55516986793373,
+   "wall": 68.0,
+   "cpu": 67.64500000000001,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "33.86862772505265\n33.68444491189439\n\nTOTAL EXECUTION TIME: 67.55516986793373\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  },
+  {
+   "step": "re-exec",
+   "input": 2,
+   "args": [
+    "input12.txt"
+   ],
+   "exit": 0,
+   "reported": 9.649491943069734,
+   "wall": 10.106,
+   "cpu": 9.777000000000001,
+   "output_as_no_cache": true,
+   "cache_bytes": 20847,
+   "stdout": "4.828796152956784\n4.8186189760454\n\nTOTAL EXECUTION TIME: 9.649491943069734\n",
+   "stderr": "SpeeduPy: @maybe_deterministic is ignored in manual mode; the experimental modes need setup run with the same --exec-mode (see docs/experimental.md).\n"
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "interference": {
+  "run_cpu": 5,
+  "busy_per_cpu": {
+   "0": 0.002,
+   "1": 0.003,
+   "2": 0.001,
+   "3": 0.003,
+   "4": 0.006,
+   "5": 0.981,
+   "6": 0.004,
+   "7": 0.002,
+   "8": 0.002,
+   "9": 0.002,
+   "10": 0.006
+  },
+  "freq_khz": {
+   "min": 800000,
+   "median": 3700000,
+   "max": 3700163
+  },
+  "max_khz": 3700000,
+  "throttle": {
+   "core": 0,
+   "package": 0
+  },
+  "foreign_cpus_mean": 0.018,
+  "run_cpu_busy_s": 77.49,
+  "own_cpu_s": 77.484,
+  "foreign_on_run_cpu_s": 0.006,
+  "top_foreign": [
+   [
+    "mongod",
+    0.42
+   ],
+   [
+    "landscape-confi",
+    0.27
+   ],
+   [
+    "landscape-manag",
+    0.24
+   ],
+   [
+    "mysqld",
+    0.15
+   ],
+   [
+    "redis-server",
+    0.08
+   ]
+  ],
+  "thresholds": {
+   "foreign_cpus_mean": 0.5,
+   "foreign_on_run_cpu_fraction": 0.02,
+   "foreign_on_run_cpu_floor_s": 1.0,
+   "throttled": true
+  },
+  "sampler_error": null
+ },
+ "disturbed": [],
+ "repetition": 2,
+ "attempts": [
+  {
+   "started_at": "2026-12-29T01:22:50+00:00",
+   "ok": true,
+   "disturbed": []
+  }
+ ],
+ "rest_s": 600
+}
